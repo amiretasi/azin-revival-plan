@@ -82,6 +82,9 @@
         .modern-switch.switch-amber input:checked + .modern-slider {
             background-color: #d97706;
         }
+        .modern-switch.switch-indigo input:checked + .modern-slider {
+            background-color: #4f46e5;
+        }
         .modern-switch input:checked + .modern-slider::before {
             transform: translateX(22px);
         }
@@ -136,15 +139,10 @@
 
     <!-- هدر مدیریتی -->
     <header class="bg-gradient-to-l from-slate-900 via-slate-800 to-indigo-950 text-white border-b border-slate-700">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
                 <div>
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-semibold mb-2">
-                        <span>مدل مهندسی مالی و قیمت‌گذاری بازرگانی</span>
-                        <span>•</span>
-                        <span>سیستم فوم پلی‌اورتان (۱۰۰:۶۱)</span>
-                    </div>
-                    <h1 id="headerMainTitle" class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight">
+                    <h1 id="headerMainTitle" class="text-sm sm:text-base lg:text-lg font-bold tracking-tight">
                         آنالیز بهای تمام‌شده و تعیین نرخ فروش تهاتری (خودرو و اوراق / اسناد اعتباری)
                     </h1>
                 </div>
@@ -154,9 +152,6 @@
                     <button type="button" onclick="toggleCurrencyUnit()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs sm:text-sm font-semibold transition cursor-pointer">
                         <span>واحد نمایش:</span>
                         <span id="currentUnitBadge" class="px-2 py-0.5 rounded-md bg-emerald-500 text-white font-bold">ریال</span>
-                    </button>
-                    <button type="button" onclick="copySummaryToClipboard()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
-                        <span>کپی خلاصه</span>
                     </button>
                     <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs sm:text-sm font-semibold transition cursor-pointer">
                         <span>چاپ / PDF</span>
@@ -207,11 +202,7 @@
         </section>
 
         <!-- نوار کنترل سریع گروه‌های کشویی جداول -->
-        <section class="bg-white rounded-2xl px-4 py-3 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-2 no-print">
-            <div class="flex items-center gap-2 text-xs font-bold text-slate-700">
-                <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
-                <span>مدیریت نمایش کشویی جداول و گروه‌های تحلیلی (برای مشاهده جزئیات هر جدول روی علامت + کلیک کنید)</span>
-            </div>
+        <section class="bg-white rounded-2xl px-4 py-3 border border-slate-200 shadow-sm flex flex-wrap items-center justify-end gap-2 no-print">
             <div class="flex items-center gap-2">
                 <button type="button" onclick="setAllAccordions(true)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 text-xs font-bold transition cursor-pointer">
                     <span>+</span>
@@ -336,6 +327,48 @@
                             <option value="operating_cost">درصد از کل بهای تمام‌شده (Cost-Plus کامل روی کل هزینه‌ها)</option>
                             <option value="net_sales">درصد از نرخ فروش نقدی (حاشیه سود روی فروش)</option>
                         </select>
+                    </div>
+
+                    <!-- بخش کلید و پارامترهای هزینه LC و تنزیل در زمان خرید مواد اولیه -->
+                    <div class="mt-2 pt-3 border-t border-indigo-200/80 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5">
+                                <label class="modern-switch switch-indigo" title="فعال یا غیرفعال کردن هزینه LC و تنزیل خرید مواد در جدول ۱ و قیمت فروش">
+                                    <input id="chkEnableBuyLc" type="checkbox" checked onchange="syncToggleUI(); recalculate();">
+                                    <span class="modern-slider"></span>
+                                </label>
+                                <div>
+                                    <div class="text-xs font-extrabold text-indigo-950">هزینه LC و تنزیل خرید مواد اولیه</div>
+                                    <div id="buyLcToggleStatus" class="text-[10px] font-bold text-indigo-700">فعال در جدول ۱ و قیمت‌گذاری</div>
+                                </div>
+                            </div>
+                            <span id="buyLcRatePreview" class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-900 text-[11px] font-extrabold tabular-nums">+۶٫۳۲٪</span>
+                        </div>
+
+                        <div id="buyLcBoxBody" class="space-y-2 transition-all">
+                            <div class="grid grid-cols-3 gap-2">
+                                <div>
+                                    <label class="block text-[11px] font-medium text-slate-600 mb-1">مدت LC خرید (روز)</label>
+                                    <input id="inBuyLcDays" type="number" step="5" min="0" value="90" oninput="recalculate()" class="w-full px-2 py-1.5 rounded-lg border border-indigo-200 bg-white text-xs font-bold text-slate-900 outline-none tabular-nums">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-medium text-slate-600 mb-1">نرخ تنزیل سالانه (٪)</label>
+                                    <input id="inBuyLcDiscountRate" type="number" step="0.5" min="0" value="23" oninput="recalculate()" class="w-full px-2 py-1.5 rounded-lg border border-indigo-200 bg-white text-xs font-bold text-slate-900 outline-none tabular-nums">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-medium text-slate-600 mb-1">سپرده نقدی LC (٪)</label>
+                                    <input id="inBuyLcDepositPct" type="number" step="5" min="0" max="100" value="10" oninput="recalculate()" class="w-full px-2 py-1.5 rounded-lg border border-indigo-200 bg-white text-xs font-bold text-slate-900 outline-none tabular-nums">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-medium text-slate-600 mb-1">اقلام مشمول هزینه LC خرید (دستورالعمل بانک مرکزی)</label>
+                                <select id="inBuyLcCostScope" onchange="recalculate()" class="w-full px-2.5 py-1.5 rounded-lg border border-indigo-200 bg-white text-[11px] font-bold text-slate-800 outline-none">
+                                    <option value="bank_and_discount" selected>کارمزد بانکی LC (گشایش، بررسی، تعهد پرداخت) + هزینه تنزیل</option>
+                                    <option value="discount_only">فقط هزینه تنزیل (خرید دین)</option>
+                                    <option value="bank_only">فقط کارمزد بانکی LC خریدار (بدون تنزیل)</option>
+                                </select>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -900,6 +933,11 @@
             incomeTaxPct: 25,               // نرخ مالیات عملکرد ماده ۱۰۵ (٪ از سود پیش از مالیات)
             vatPct: 10,                     // مالیات بر ارزش افزوده فاکتور کل (٪)
             vatMode: 'full_protection',     // سقف معامله شامل VAT است
+            enableBuyLc: true,              // کلید فعال/غیرفعال هزینه LC و تنزیل خرید مواد
+            buyLcDays: 90,                  // مدت اعتبار اسنادی خرید مواد (روز)
+            buyLcDiscountRate: 23,          // نرخ سالانه تنزیل / خرید دین (٪)
+            buyLcDepositPct: 10,            // درصد سپرده نقدی روز گشایش LC (٪)
+            buyLcCostScope: 'bank_and_discount', // اقلام مشمول هزینه LC خرید
             enableCar: true,                // کلید فعال/غیرفعال بخش تهاتر خودرو
             carName: 'خودرو',               // نام قابل ویرایش خودرو
             padraCount: 19,                 // تعداد دستی خودرو
@@ -1024,6 +1062,19 @@
          * همگام‌سازی وضعیت ظاهری کلیدهای روشن/خاموش خودرو و اوراق و نوار انتخاب سریع
          */
         function syncToggleUI() {
+            const enableBuyLc = document.getElementById('chkEnableBuyLc').checked;
+            const buyLcBox = document.getElementById('buyLcBoxBody');
+            const buyLcStatus = document.getElementById('buyLcToggleStatus');
+            const buyLcBadge = document.getElementById('buyLcRatePreview');
+            if (buyLcBox) buyLcBox.classList.toggle('panel-disabled', !enableBuyLc);
+            if (buyLcStatus) {
+                buyLcStatus.textContent = enableBuyLc ? 'فعال در جدول ۱ و قیمت‌گذاری' : 'غیرفعال (حذف‌شده از جدول ۱)';
+                buyLcStatus.className = enableBuyLc ? 'text-[10px] font-bold text-indigo-700' : 'text-[10px] font-bold text-slate-400';
+            }
+            if (buyLcBadge) {
+                buyLcBadge.classList.toggle('hidden', !enableBuyLc);
+            }
+
             const enableCar = document.getElementById('chkEnableCar').checked;
             const enableCredit = document.getElementById('chkEnableCredit').checked;
 
@@ -1290,6 +1341,11 @@
             document.getElementById('inIncomeTaxPct').value = DEFAULTS.incomeTaxPct;
             document.getElementById('inVatPct').value = DEFAULTS.vatPct;
             document.getElementById('inVatMode').value = DEFAULTS.vatMode;
+            document.getElementById('chkEnableBuyLc').checked = DEFAULTS.enableBuyLc;
+            document.getElementById('inBuyLcDays').value = DEFAULTS.buyLcDays;
+            document.getElementById('inBuyLcDiscountRate').value = DEFAULTS.buyLcDiscountRate;
+            document.getElementById('inBuyLcDepositPct').value = DEFAULTS.buyLcDepositPct;
+            document.getElementById('inBuyLcCostScope').value = DEFAULTS.buyLcCostScope;
             document.getElementById('chkEnableCar').checked = DEFAULTS.enableCar;
             document.getElementById('inCarName').value = DEFAULTS.carName;
             document.getElementById('inPadraCount').value = DEFAULTS.padraCount;
@@ -1443,7 +1499,7 @@
         }) {
             let carBurden = 0;
             if (enableCar && carCount > 0) {
-                const gap = Math.max(0, carFactory - carMarketOverride);
+                const gap = carFactory - carMarketOverride;
                 const carry = carMarketOverride * (padraMonthlyRate / 100) * (carryDays / 30);
                 carBurden = carCount * (gap + carDirectExpPerUnit + carry);
             }
@@ -1460,8 +1516,8 @@
             }
 
             const totalBurden = carBurden + creditBurden;
-            const burdenRatio = netDealRevenue > 0 ? Math.min(0.95, totalBurden / netDealRevenue) : 0;
-            const finalExVat = burdenRatio > 0 ? cashSellingExVat / (1 - burdenRatio) : cashSellingExVat;
+            const burdenRatio = netDealRevenue > 0 ? Math.max(-0.95, Math.min(0.95, totalBurden / netDealRevenue)) : 0;
+            const finalExVat = cashSellingExVat / (1 - burdenRatio);
             const finalIncVat = finalExVat * (1 + vatPct / 100);
 
             return {
@@ -1472,6 +1528,28 @@
                 finalExVat,
                 finalIncVat
             };
+        }
+
+        /**
+         * ساخت ۵ سناریوی قیمتی بازار خودرو در جدول ۷ (از ۳۰۰ م.ت زیر بازار تا نرخ کارخانه و ۲۰۰ م.ت بالای کارخانه)
+         */
+        function buildCarMarketSteps(carMarket, carFactory) {
+            if (Math.abs(carMarket - carFactory) < 100000000) {
+                return [
+                    { price: Math.max(0, carFactory - 3000000000), tag: '۳۰۰ م.ت زیر کارخانه', isBase: false },
+                    { price: Math.max(0, carFactory - 1500000000), tag: '۱۵۰ م.ت زیر کارخانه', isBase: false },
+                    { price: carFactory, tag: 'نرخ کارخانه / بازار (اختلاف صفر)', isBase: true },
+                    { price: carFactory + 1000000000, tag: '۱۰۰ م.ت بالای کارخانه', isBase: false },
+                    { price: carFactory + 2000000000, tag: '۲۰۰ م.ت بالای کارخانه', isBase: false }
+                ];
+            }
+            return [
+                { price: Math.max(0, carMarket - 3000000000), tag: '۳۰۰ م.ت زیر بازار', isBase: false },
+                { price: Math.max(0, carMarket - 1500000000), tag: '۱۵۰ م.ت زیر بازار', isBase: false },
+                { price: carMarket, tag: 'نرخ بازار فعلی', isBase: true },
+                { price: carFactory, tag: 'نرخ کارخانه (اختلاف صفر)', isBase: false },
+                { price: carFactory + 2000000000, tag: '۲۰۰ م.ت بالای کارخانه', isBase: false }
+            ].sort((a, b) => a.price - b.price);
         }
 
         /**
@@ -1497,6 +1575,38 @@
             const incomeTaxPct = Math.min(99, Math.max(0, parseFloat(document.getElementById('inIncomeTaxPct').value) || 0));
             const vatPct = Math.max(0, parseFloat(document.getElementById('inVatPct').value) || 0);
             const vatMode = document.getElementById('inVatMode').value;
+
+            // ۲-ب. هزینه LC و تنزیل در زمان خرید مواد اولیه (بر مبنای دستورالعمل اعتبار اسنادی داخلی بانک مرکزی)
+            const enableBuyLc = document.getElementById('chkEnableBuyLc').checked;
+            const buyLcDays = Math.max(0, parseFloat(document.getElementById('inBuyLcDays').value) || 0);
+            const buyLcDiscountRate = Math.max(0, parseFloat(document.getElementById('inBuyLcDiscountRate').value) || 0);
+            const buyLcDepositPct = Math.min(100, Math.max(0, parseFloat(document.getElementById('inBuyLcDepositPct').value) || 0));
+            const buyLcCostScope = document.getElementById('inBuyLcCostScope').value;
+
+            const buyLcOpeningRate = 0.0015; // کارمزد گشایش: ۱.۵ در هزار
+            const buyLcDocExamRate = 0.0005; // کارمزد بررسی اسناد: ۰.۵ در هزار
+            const buyLcCommitmentRate = (1 - buyLcDepositPct / 100) * 0.02 * (buyLcDays / 365); // کارمزد تعهد پرداخت: ۲٪ سالانه روی مانده
+            const buyLcBankFeeRate = buyLcOpeningRate + buyLcDocExamRate + buyLcCommitmentRate;
+            const buyLcDiscountEffRate = (buyLcDiscountRate / 100) * (buyLcDays / 365);
+
+            let buyLcTotalRate = 0;
+            let buyLcScopeLabel = '';
+            if (enableBuyLc) {
+                if (buyLcCostScope === 'discount_only') {
+                    buyLcTotalRate = buyLcDiscountEffRate;
+                    buyLcScopeLabel = `تنزیل ${fmtNum(buyLcDiscountRate, 1)}٪ (${fmtNum(buyLcDays, 0)} روز)`;
+                } else if (buyLcCostScope === 'bank_only') {
+                    buyLcTotalRate = buyLcBankFeeRate;
+                    buyLcScopeLabel = `کارمزد بانکی LC (${fmtNum(buyLcDays, 0)} روز، سپرده ${fmtNum(buyLcDepositPct, 0)}٪)`;
+                } else {
+                    buyLcTotalRate = buyLcBankFeeRate + buyLcDiscountEffRate;
+                    buyLcScopeLabel = `کارمزد بانکی ${fmtPct(buyLcBankFeeRate * 100)} + تنزیل ${fmtPct(buyLcDiscountEffRate * 100)} (${fmtNum(buyLcDays, 0)} روز)`;
+                }
+            }
+            const buyLcPreviewEl = document.getElementById('buyLcRatePreview');
+            if (buyLcPreviewEl) {
+                buyLcPreviewEl.textContent = `+${fmtPct(buyLcTotalRate * 100)}`;
+            }
 
             // ۳. مشخصات تهاتر خودرو
             const enableCar = document.getElementById('chkEnableCar').checked;
@@ -1531,14 +1641,18 @@
             const isoShare = isoRatio / totalRatio;
             const polyolContrib = polyolShare * polyolPrice;
             const isoContrib = isoShare * isoPrice;
-            const baseCostExVat = polyolContrib + isoContrib;
-            const baseInputVat = baseCostExVat * (vatPct / 100);
+            const rawBaseCostExVat = polyolContrib + isoContrib;
+            const buyLcCostPerKg = enableBuyLc ? rawBaseCostExVat * buyLcTotalRate : 0;
+            const baseCostExVat = rawBaseCostExVat + buyLcCostPerKg;
+            const effPolyolPrice = polyolPrice * (1 + buyLcTotalRate);
+            const effIsoPrice = isoPrice * (1 + buyLcTotalRate);
+            const baseInputVat = rawBaseCostExVat * (vatPct / 100);
             const baseCostIncVat = baseCostExVat + baseInputVat;
 
             // ۶. محاسبه بهای تمام‌شده، سود، مالیات عملکرد و نرخ فروش نقدی به تفکیک سیستم، پولیول و ایزوسیانات (جدول ۲)
             const sysCash = computeCashSellingPerKg(baseCostExVat, overheadPct, hqPct, profitPct, incomeTaxPct, profitBasis);
-            const polCash = computeCashSellingPerKg(polyolPrice, overheadPct, hqPct, profitPct, incomeTaxPct, profitBasis);
-            const isoCash = computeCashSellingPerKg(isoPrice, overheadPct, hqPct, profitPct, incomeTaxPct, profitBasis);
+            const polCash = computeCashSellingPerKg(effPolyolPrice, overheadPct, hqPct, profitPct, incomeTaxPct, profitBasis);
+            const isoCash = computeCashSellingPerKg(effIsoPrice, overheadPct, hqPct, profitPct, incomeTaxPct, profitBasis);
 
             const overheadPerKg = sysCash.overhead;
             const hqPerKg = sysCash.hq;
@@ -1634,8 +1748,8 @@
 
             // ذخیره نرخ پیشنهادی و نقطه سربه‌سر واقعی (همواره با احتساب حداقل مالیات مبنای سود ۱۰٪ در بهای تمام‌شده)
             const sysDeemedTax10 = computeDeemedTaxPerKg(baseCostExVat, overheadPct, hqPct, incomeTaxPct, profitBasis);
-            const polDeemedTax10 = computeDeemedTaxPerKg(polyolPrice, overheadPct, hqPct, incomeTaxPct, profitBasis);
-            const isoDeemedTax10 = computeDeemedTaxPerKg(isoPrice, overheadPct, hqPct, incomeTaxPct, profitBasis);
+            const polDeemedTax10 = computeDeemedTaxPerKg(effPolyolPrice, overheadPct, hqPct, incomeTaxPct, profitBasis);
+            const isoDeemedTax10 = computeDeemedTaxPerKg(effIsoPrice, overheadPct, hqPct, incomeTaxPct, profitBasis);
 
             const breakEvenExVat = (operatingCostPerKg + sysDeemedTax10) * grossUpMultiplier;
             const breakEvenIncVat = breakEvenExVat * (1 + vatPct / 100);
@@ -1668,6 +1782,21 @@
             // ۱۳. رندر جدول ۱
             document.getElementById('summaryTable1').textContent = `بهای پایه: ${fmtMoney(baseCostExVat)} ${unitText}`;
             document.getElementById('badgeMixRatio').textContent = `نسبت ${fmtNum(polyolRatio, 1)} : ${fmtNum(isoRatio, 1)} (مجموع ${fmtNum(totalRatio, 1)} واحد)`;
+            const table1LcRows = enableBuyLc ? `
+                <tr class="bg-amber-50/70 text-xs text-amber-950 font-semibold">
+                    <td colspan="3" class="py-2.5 px-4 font-bold">هزینه LC و تنزیل خرید مواد (${buyLcScopeLabel})</td>
+                    <td class="py-2.5 px-4 tabular-nums font-bold text-amber-800">+${fmtPct(buyLcTotalRate * 100)}</td>
+                    <td class="py-2.5 px-4 tabular-nums font-bold text-amber-900">+${fmtMoney(buyLcCostPerKg)}</td>
+                    <td class="py-2.5 px-4 tabular-nums text-slate-400">—</td>
+                    <td class="py-2.5 px-4 tabular-nums font-bold text-amber-900">+${fmtMoney(totalSystemKg * buyLcCostPerKg)}</td>
+                </tr>
+                <tr class="bg-indigo-100/70 font-extrabold text-indigo-950 border-t border-indigo-200">
+                    <td colspan="4" class="py-3 px-4">بهای خرید تمام‌شده هر کیلوگرم سیستم با احتساب LC / تنزیل (بدون ارزش افزوده)</td>
+                    <td class="py-3 px-4 tabular-nums text-indigo-900">${fmtMoney(baseCostExVat)}</td>
+                    <td class="py-3 px-4 tabular-nums font-bold">${fmtNum(totalSystemKg, 0)}</td>
+                    <td class="py-3 px-4 tabular-nums font-bold">${fmtMoney(totalSystemKg * baseCostExVat)}</td>
+                </tr>
+            ` : '';
             document.getElementById('table1Body').innerHTML = `
                 <tr class="hover:bg-slate-50/80">
                     <td class="py-3 px-4 font-bold text-slate-800">پولیول (Polyol)</td>
@@ -1688,14 +1817,15 @@
                     <td class="py-3 px-4 tabular-nums font-semibold text-slate-700">${fmtMoney(totalIsoKg * isoPrice)}</td>
                 </tr>
                 <tr class="bg-slate-100 font-extrabold text-slate-900 border-t-2 border-slate-300">
-                    <td class="py-3 px-4">بهای خرید پایه هر کیلوگرم سیستم (بدون ارزش افزوده)</td>
+                    <td class="py-3 px-4">${enableBuyLc ? 'بهای خرید پایه هر کیلوگرم سیستم (پیش از LC و بدون ارزش افزوده)' : 'بهای خرید پایه هر کیلوگرم سیستم (بدون ارزش افزوده)'}</td>
                     <td class="py-3 px-4 tabular-nums">${fmtNum(totalRatio, 1)}</td>
                     <td class="py-3 px-4 tabular-nums">۱۰۰٫۰۰٪</td>
                     <td class="py-3 px-4 text-xs text-slate-500">میانگین وزنی</td>
-                    <td class="py-3 px-4 tabular-nums text-indigo-800">${fmtMoney(baseCostExVat)}</td>
+                    <td class="py-3 px-4 tabular-nums text-indigo-800">${fmtMoney(rawBaseCostExVat)}</td>
                     <td class="py-3 px-4 tabular-nums font-bold">${fmtNum(totalSystemKg, 0)}</td>
-                    <td class="py-3 px-4 tabular-nums font-bold">${fmtMoney(totalSystemKg * baseCostExVat)}</td>
+                    <td class="py-3 px-4 tabular-nums font-bold">${fmtMoney(totalSystemKg * rawBaseCostExVat)}</td>
                 </tr>
+                ${table1LcRows}
                 <tr class="bg-indigo-50/50 text-xs text-indigo-950">
                     <td colspan="4" class="py-2.5 px-4 font-bold">مالیات بر ارزش افزوده خرید مواد (${fmtNum(vatPct, 1)}٪)</td>
                     <td class="py-2.5 px-4 tabular-nums font-bold">${fmtMoney(baseInputVat)}</td>
@@ -1998,12 +2128,12 @@
             let clientIsoExVat = 0;
             if (clientAllocMode === 'flat_adder') {
                 const flatDiff = clientSysExVat - baseCostExVat;
-                clientPolExVat = Math.max(0, polyolPrice + flatDiff);
-                clientIsoExVat = Math.max(0, isoPrice + flatDiff);
+                clientPolExVat = Math.max(0, effPolyolPrice + flatDiff);
+                clientIsoExVat = Math.max(0, effIsoPrice + flatDiff);
             } else {
                 const ratioK = baseCostExVat > 0 ? clientSysExVat / baseCostExVat : 1;
-                clientPolExVat = polyolPrice * ratioK;
-                clientIsoExVat = isoPrice * ratioK;
+                clientPolExVat = effPolyolPrice * ratioK;
+                clientIsoExVat = effIsoPrice * ratioK;
             }
             const clientPolIncVat = clientPolExVat * (1 + vatPct / 100);
             const clientIsoIncVat = clientIsoExVat * (1 + vatPct / 100);
@@ -2051,8 +2181,8 @@
             const cashFactorOverBase = baseCostExVat > 0 ? (cashSellingExVat / baseCostExVat) : 1;
             const maxAllowableBaseCost = cashFactorOverBase > 0 ? (clientEffectiveCashSys / cashFactorOverBase) : 0;
             const buyDiscountRatio = baseCostExVat > 0 ? (maxAllowableBaseCost / baseCostExVat) : 1;
-            const maxAllowablePolyolBuy = polyolPrice * buyDiscountRatio;
-            const maxAllowableIsoBuy = isoPrice * buyDiscountRatio;
+            const maxAllowablePolyolBuy = effPolyolPrice * buyDiscountRatio;
+            const maxAllowableIsoBuy = effIsoPrice * buyDiscountRatio;
             const requiredBuyDiscountPct = (1 - buyDiscountRatio) * 100;
 
             const toBillionToman = (rial) => {
@@ -2365,13 +2495,7 @@
                 secSensCar.classList.add('hidden');
             } else {
                 secSensCar.classList.remove('hidden');
-                const marketSteps = [
-                    Math.max(0, carMarket - 2000000000),
-                    Math.max(0, carMarket - 1000000000),
-                    carMarket,
-                    carMarket + 1000000000,
-                    carMarket + 2000000000
-                ];
+                const marketSteps = buildCarMarketSteps(carMarket, carFactory);
 
                 document.getElementById('sensitivityHead').innerHTML = `
                     <tr>
@@ -2380,8 +2504,9 @@
                     </tr>
                 `;
 
-                document.getElementById('sensitivityBody').innerHTML = marketSteps.map(mPrice => {
-                    const isBaseMarket = mPrice === carMarket;
+                document.getElementById('sensitivityBody').innerHTML = marketSteps.map(mStep => {
+                    const mPrice = mStep.price;
+                    const isBaseMarket = mStep.isBase;
                     const cells = profitSteps.map(pStep => {
                         const stepCash = computeCashSellingPerKg(baseCostExVat, overheadPct, hqPct, pStep, incomeTaxPct, profitBasis);
                         const res = computeScenarioPrice({
@@ -2413,7 +2538,10 @@
 
                     return `
                         <tr class="${isBaseMarket ? 'bg-rose-50/50' : ''}">
-                            <td class="py-2.5 px-3 text-right font-bold text-slate-800 tabular-nums">${fmtMoney(mPrice)} ${unitText}</td>
+                            <td class="py-2.5 px-3 text-right font-bold text-slate-800 tabular-nums">
+                                <div>${fmtMoney(mPrice)} ${unitText}</div>
+                                <div class="text-[10px] font-medium ${mPrice >= carFactory ? 'text-emerald-700' : 'text-slate-500'}">${mStep.tag}</div>
+                            </td>
                             ${cells}
                         </tr>
                     `;
@@ -2487,13 +2615,7 @@
                 secSensCombined.classList.add('hidden');
             } else {
                 secSensCombined.classList.remove('hidden');
-                const marketSteps = [
-                    Math.max(0, carMarket - 2000000000),
-                    Math.max(0, carMarket - 1000000000),
-                    carMarket,
-                    carMarket + 1000000000,
-                    carMarket + 2000000000
-                ];
+                const marketSteps = buildCarMarketSteps(carMarket, carFactory);
                 const rateSteps = [
                     Math.max(0, creditMonthlyRate - 1),
                     Math.max(0, creditMonthlyRate - 0.5),
@@ -2509,8 +2631,9 @@
                     </tr>
                 `;
 
-                document.getElementById('sensitivityCombinedBody').innerHTML = marketSteps.map(mPrice => {
-                    const isBaseMarket = mPrice === carMarket;
+                document.getElementById('sensitivityCombinedBody').innerHTML = marketSteps.map(mStep => {
+                    const mPrice = mStep.price;
+                    const isBaseMarket = mStep.isBase;
                     const cells = rateSteps.map(rStep => {
                         const res = computeScenarioPrice({
                             cashSellingExVat,
@@ -2541,7 +2664,10 @@
 
                     return `
                         <tr class="${isBaseMarket ? 'bg-indigo-50/50' : ''}">
-                            <td class="py-2.5 px-3 text-right font-bold text-slate-800 tabular-nums">${fmtMoney(mPrice)} ${unitText}</td>
+                            <td class="py-2.5 px-3 text-right font-bold text-slate-800 tabular-nums">
+                                <div>${fmtMoney(mPrice)} ${unitText}</div>
+                                <div class="text-[10px] font-medium ${mPrice >= carFactory ? 'text-emerald-700' : 'text-slate-500'}">${mStep.tag}</div>
+                            </td>
                             ${cells}
                         </tr>
                     `;
