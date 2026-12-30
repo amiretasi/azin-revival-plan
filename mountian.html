@@ -4,17 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>برنامه کوهپیمایی جمعه ۱۱ دی ۱۴۰۵ | ولنجک تا ایستگاه ۲ توچال</title>
-  <meta name="description" content="برنامه‌ریزی تعاملی صعود صبحگاهی جمعه ۱۱ دی ۱۴۰۵ (۱ ژانویه ۲۰۲۷) از ولنجک (۱٬۸۰۰ متر) تا ایستگاه ۲ توچال (۲٬۲۰۰ متر) با داشبورد هواشناسی، هشدار یخ‌زدگی و چک‌لیست تجهیزات." />
+  <meta name="description" content="برنامه‌ریزی تعاملی صعود صبحگاهی جمعه ۱۱ دی ۱۴۰۵ (۱ ژانویه ۲۰۲۷) از ولنجک (۱٬۸۰۰ متر) تا ایستگاه ۲ توچال (۲٬۲۰۰ متر) با داشبورد هواشناسی، هشدار یخ‌زدگی، ساعت شروع قابل ویرایش و چاپ تک‌برگ A3." />
 
-  <!-- Persian Typography: Vazirmatn -->
+  <!-- Progressive font enhancement (clean fallback to Tahoma/Segoe UI offline) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <!-- Chart.js -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -25,572 +20,866 @@
       --bg-hero-via: #163e5c;
       --bg-hero-to: #1b5e63;
       --text-main: #0f172a;
-      --text-muted: #475569;
+      --text-muted: #334155;
       --text-subtle: #64748b;
-      --border-color: #e2e8f0;
+      --border-color: #dbe3ee;
       --accent-teal: #0d9488;
       --accent-sky: #0284c7;
+      --accent-indigo: #4f46e5;
       --accent-amber: #d97706;
+      --accent-orange: #ea580c;
       --accent-rose: #dc2626;
-      --card-shadow: 0 4px 20px -6px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04);
-      --chart-grid: rgba(100, 116, 139, 0.16);
+      --alert-bg: #fffbeb;
+      --alert-border: #f59e0b;
+      --alert-title: #78350f;
+      --alert-box-bg: #ffffffcc;
+      --card-shadow: 0 4px 18px -6px rgba(15, 23, 42, 0.09), 0 1px 3px rgba(15, 23, 42, 0.05);
+      --chart-grid: rgba(100, 116, 139, 0.2);
       --chart-tick: #475569;
       --chart-line: #0f3a57;
-      --chart-fill-top: rgba(13, 148, 136, 0.28);
-      --chart-fill-bottom: rgba(13, 148, 136, 0.02);
+      --chart-fill-top: rgba(13, 148, 136, 0.30);
+      --chart-fill-bottom: rgba(13, 148, 136, 0.03);
+      --badge-req-bg: #fee2e2;
+      --badge-req-fg: #991b1b;
+      --badge-req-bd: #fca5a5;
+      --badge-rec-bg: #fef3c7;
+      --badge-rec-fg: #92400e;
+      --badge-rec-bd: #fcd34d;
+      --badge-opt-bg: #e0f2fe;
+      --badge-opt-fg: #075985;
+      --badge-opt-bd: #7dd3fc;
+      --badge-std-bg: #dcfce7;
+      --badge-std-fg: #166534;
+      --badge-std-bd: #86efac;
     }
 
     [data-theme="dark"] {
       --bg-page: #0b1220;
       --bg-card: #111c30;
       --bg-soft: #17253e;
-      --bg-hero-from: #091829;
-      --bg-hero-via: #0f2a42;
-      --bg-hero-to: #114348;
+      --bg-hero-from: #081523;
+      --bg-hero-via: #0e2840;
+      --bg-hero-to: #103e44;
       --text-main: #f1f5f9;
       --text-muted: #cbd5e1;
       --text-subtle: #94a3b8;
       --border-color: #243554;
       --accent-teal: #2dd4bf;
       --accent-sky: #38bdf8;
+      --accent-indigo: #818cf8;
       --accent-amber: #fbbf24;
+      --accent-orange: #fb923c;
       --accent-rose: #f87171;
-      --card-shadow: 0 8px 28px -8px rgba(0, 0, 0, 0.5);
-      --chart-grid: rgba(148, 163, 184, 0.14);
+      --alert-bg: #2a200d;
+      --alert-border: #d97706;
+      --alert-title: #fcd34d;
+      --alert-box-bg: rgba(15, 23, 42, 0.65);
+      --card-shadow: 0 8px 28px -8px rgba(0, 0, 0, 0.55);
+      --chart-grid: rgba(148, 163, 184, 0.16);
       --chart-tick: #cbd5e1;
       --chart-line: #38bdf8;
-      --chart-fill-top: rgba(56, 189, 248, 0.25);
+      --chart-fill-top: rgba(56, 189, 248, 0.28);
       --chart-fill-bottom: rgba(56, 189, 248, 0.02);
+      --badge-req-bg: rgba(127, 29, 29, 0.55);
+      --badge-req-fg: #fecaca;
+      --badge-req-bd: #b91c1c;
+      --badge-rec-bg: rgba(120, 53, 15, 0.55);
+      --badge-rec-fg: #fde68a;
+      --badge-rec-bd: #d97706;
+      --badge-opt-bg: rgba(12, 74, 110, 0.55);
+      --badge-opt-fg: #bae6fd;
+      --badge-opt-bd: #0284c7;
+      --badge-std-bg: rgba(20, 83, 45, 0.55);
+      --badge-std-fg: #bbf7d0;
+      --badge-std-bd: #15803d;
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: 'Vazirmatn', Tahoma, 'Segoe UI', sans-serif;
-      background-color: var(--bg-page);
+      font-family: 'Vazirmatn', Tahoma, 'Segoe UI', Arial, sans-serif;
+      background: var(--bg-page);
       color: var(--text-main);
-      transition: background-color 0.22s ease, color 0.22s ease;
+      line-height: 1.55;
       overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    .surface-card {
-      background-color: var(--bg-card);
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+    .tabular { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+    .print-only { display: none; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--bg-hero-from) 0%, var(--bg-hero-via) 52%, var(--bg-hero-to) 100%);
+      color: #ffffff;
+      padding: 24px 0 32px;
+      box-shadow: 0 6px 24px -10px rgba(15, 23, 42, 0.45);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .dot-green { width: 8px; height: 8px; border-radius: 50%; background: #6ee7b7; display: inline-block; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .btn-primary { background: #14b8a6; border-color: #2dd4bf; color: #052e2b; }
+    .btn-primary:hover { background: #2dd4bf; }
+    .hero-center { text-align: center; max-width: 780px; margin: 0 auto; }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(24px, 4vw, 42px);
+      font-weight: 900;
+      color: #fcd34d;
+      line-height: 1.2;
+    }
+    .hero-sub { margin: 8px 0 0; font-size: clamp(13px, 1.8vw, 17px); color: #cffafe; font-weight: 500; }
+    .hero-pills {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 7px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .pill-teal { background: rgba(13, 148, 136, 0.92); border-color: rgba(94, 234, 212, 0.45); }
+    .pill-amber { background: #f59e0b; border-color: #fbbf24; color: #0f172a; }
+
+    /* Main Layout & Cards */
+    main.container { padding-top: 20px; padding-bottom: 24px; display: flex; flex-direction: column; gap: 18px; }
+    .card {
+      background: var(--bg-card);
       border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 18px 20px;
       box-shadow: var(--card-shadow);
     }
-
     .soft-box {
-      background-color: var(--bg-soft);
+      background: var(--bg-soft);
       border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px 14px;
     }
-
-    .hero-gradient {
-      background: linear-gradient(135deg, var(--bg-hero-from) 0%, var(--bg-hero-via) 52%, var(--bg-hero-to) 100%);
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
     }
-
-    .text-muted-custom {
-      color: var(--text-muted);
+    .sec-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
+    .bar { width: 5px; height: 22px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
+    .bar-sky { background: #0284c7; }
+    .bar-teal { background: #0d9488; }
+    .bar-amber { background: #f59e0b; }
+    .bar-rose { background: #e11d48; }
+    .bar-indigo { background: #6366f1; }
+    .sec-desc { margin: 3px 0 0; font-size: 12.5px; color: var(--text-subtle); }
 
-    .text-subtle-custom {
-      color: var(--text-subtle);
+    /* Verse & Specs */
+    .verse-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 14px;
     }
+    .verse-text { margin: 0; font-size: 15px; font-weight: 800; }
+    .verse-author { font-size: 11.5px; color: var(--text-subtle); display: block; margin-top: 2px; }
+    .verse-note { margin: 0; font-size: 12.5px; color: var(--text-muted); max-width: 460px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .stat-label { font-size: 11.5px; color: var(--text-subtle); font-weight: 600; }
+    .stat-val { font-size: 15px; font-weight: 900; margin-top: 3px; }
+    .stat-lg { font-size: 21px; font-weight: 900; margin-top: 4px; }
+    .stat-note { font-size: 11.5px; color: var(--text-muted); margin: 6px 0 0; line-height: 1.45; }
+    .text-center { text-align: center; }
+    .accent-r-sky { border-right: 4px solid #0284c7; }
+    .accent-r-indigo { border-right: 4px solid #4f46e5; }
+    .accent-r-teal { border-right: 4px solid #0d9488; }
+    .accent-r-amber { border-right: 4px solid #f59e0b; }
 
-    .tabular-nums {
-      font-variant-numeric: tabular-nums;
-      font-feature-settings: "tnum";
+    /* Safety Alert */
+    .alert-card {
+      background: var(--alert-bg);
+      border: 2px solid var(--alert-border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
     }
+    .alert-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: #f59e0b; color: #0f172a;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; flex-shrink: 0; font-weight: 900;
+    }
+    .alert-title { margin: 0 0 8px; font-size: 16px; font-weight: 900; color: var(--alert-title); }
+    .alert-subbox {
+      background: var(--alert-box-bg);
+      border: 1px solid rgba(217, 119, 6, 0.45);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--text-main);
+    }
+    .alert-foot { margin: 8px 0 0; font-size: 11.5px; color: var(--text-muted); }
 
-    .filter-pill.active {
-      background-color: #0d9488;
+    /* Weather Badges */
+    .wx-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 700;
+      background: var(--badge-opt-bg); color: var(--badge-opt-fg); border: 1px solid var(--badge-opt-bd);
+    }
+    .tag-row {
+      margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-color);
+      display: flex; flex-wrap: wrap; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 700;
+    }
+    .tag { border-radius: 8px; padding: 4px 10px; border: 1px solid transparent; }
+    .tag-req { background: var(--badge-req-bg); color: var(--badge-req-fg); border-color: var(--badge-req-bd); }
+    .tag-rec { background: var(--badge-rec-bg); color: var(--badge-rec-fg); border-color: var(--badge-rec-bd); }
+    .tag-opt { background: var(--badge-opt-bg); color: var(--badge-opt-fg); border-color: var(--badge-opt-bd); }
+    .tag-std { background: var(--badge-std-bg); color: var(--badge-std-fg); border-color: var(--badge-std-bd); }
+
+    /* Chart */
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; font-weight: 700; }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .ldot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .lline { width: 18px; border-top: 2px dashed #0284c7; display: inline-block; }
+    .svg-chart-wrap { width: 100%; position: relative; }
+    .svg-chart-wrap svg { width: 100%; height: auto; display: block; overflow: visible; }
+    .chart-tooltip {
+      position: absolute;
+      pointer-events: none;
+      display: none;
+      background: #0f172a;
       color: #ffffff;
-      border-color: #0d9488;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      z-index: 10;
+      white-space: nowrap;
     }
 
-    .pace-btn.active {
-      background-color: #0284c7;
-      color: #ffffff;
-      border-color: #0284c7;
+    /* Main Split (Timeline + Checklist) */
+    .main-split { display: grid; grid-template-columns: 5fr 7fr; gap: 18px; align-items: start; }
+
+    /* Pace & Start Time */
+    .controls-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+    .pace-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pace-btn, .filter-pill {
+      font-family: inherit;
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .filter-pill { border-radius: 999px; padding: 5px 11px; }
+    .pace-btn.active { background: #0284c7; border-color: #0284c7; color: #ffffff; }
+    .filter-pill.active { background: #0d9488; border-color: #0d9488; color: #ffffff; }
+    .time-picker-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .time-picker-label input[type="time"] {
+      font-family: inherit;
+      border: none;
+      background: transparent;
+      color: var(--accent-sky);
+      font-weight: 800;
+      font-size: 12.5px;
+      outline: none;
+      cursor: pointer;
     }
 
-    /* Checkable gear row transition */
-    .gear-row.checked .gear-title {
-      text-decoration: line-through;
-      opacity: 0.6;
-    }
-
-    .gear-row.checked {
-      opacity: 0.82;
-    }
-
-    .timeline-line::before {
+    /* Timeline */
+    .timeline { position: relative; display: flex; flex-direction: column; gap: 10px; padding-right: 2px; }
+    .timeline::before {
       content: '';
       position: absolute;
-      top: 12px;
-      bottom: 12px;
+      top: 14px;
+      bottom: 14px;
       right: 17px;
       width: 3px;
       background: linear-gradient(to bottom, #0d9488, #0284c7, #f59e0b, #ea580c);
       border-radius: 999px;
       opacity: 0.85;
     }
+    .tl-item { display: flex; align-items: flex-start; gap: 10px; position: relative; }
+    .tl-dot {
+      font-family: inherit;
+      z-index: 1;
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 3px solid var(--bg-card);
+      color: #fff; font-size: 12px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 8px; cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+    .tl-body { flex: 1; padding: 10px 12px; }
+    .tl-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 3px; }
+    .tl-title { margin: 0; font-size: 13px; font-weight: 800; }
+    .tl-time { border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 800; color: #fff; }
+    .tl-desc { margin: 0; font-size: 11.5px; color: var(--text-muted); line-height: 1.4; }
+    .tl-elev { margin-top: 3px; font-size: 10.5px; color: var(--text-subtle); font-weight: 700; }
+    .tl-done .tl-title { text-decoration: line-through; opacity: 0.65; }
+    .tl-done .tl-body { opacity: 0.72; }
+    .bg-ascent { background: #0d9488; }
+    .bg-rest { background: #f59e0b; color: #0f172a; }
+    .bg-descent { background: #ea580c; }
+    .bg-done { background: #16a34a; }
 
+    /* Gear Checklist */
+    .btn-ghost {
+      font-family: inherit;
+      background: var(--bg-soft);
+      color: var(--text-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { color: var(--accent-rose); }
+    .reset-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--badge-req-bg);
+      border: 1px solid var(--badge-req-bd);
+      color: var(--badge-req-fg);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .reset-bar.open { display: flex; }
+    .btn-sm-danger { font-family: inherit; background: #dc2626; color: #fff; border: none; border-radius: 7px; padding: 5px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .btn-sm-cancel { font-family: inherit; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); border-radius: 7px; padding: 5px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .prog-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 5px; }
+    .prog-track { width: 100%; height: 10px; background: var(--border-color); border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
+    .prog-fill { height: 100%; width: 0%; background: linear-gradient(to left, #0d9488, #0284c7); transition: width 0.25s ease; border-radius: 999px; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .gear-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+    .gear-row { display: flex; align-items: flex-start; gap: 10px; padding: 9px 11px; }
+    .gear-row input[type="checkbox"] { width: 16px; height: 16px; margin-top: 2px; accent-color: #0d9488; cursor: pointer; flex-shrink: 0; }
+    .gear-content { flex: 1; min-width: 0; }
+    .gear-top { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .gear-title { font-size: 12.5px; font-weight: 800; }
+    .gear-badge { font-size: 10px; font-weight: 800; border-radius: 6px; padding: 1px 7px; border: 1px solid transparent; }
+    .gear-note { margin: 2px 0 0; font-size: 11px; color: var(--text-subtle); line-height: 1.35; }
+    .gear-row.checked .gear-title { text-decoration: line-through; opacity: 0.58; }
+    .gear-row.checked { opacity: 0.8; }
+    .del-btn { background: none; border: none; color: var(--text-subtle); font-size: 13px; cursor: pointer; padding: 2px 6px; }
+    .del-btn:hover { color: var(--accent-rose); }
+    .add-form {
+      margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-color);
+      display: flex; flex-wrap: wrap; gap: 8px;
+    }
+    .add-input, .add-select {
+      font-family: inherit;
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 12px;
+      outline: none;
+    }
+    .add-input { flex: 1; min-width: 180px; }
+    .add-btn {
+      font-family: inherit;
+      background: #0d9488; color: #fff; border: none; border-radius: 10px;
+      padding: 8px 14px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+
+    /* Footer */
+    footer.hero { margin-top: 18px; padding: 18px 16px; text-align: center; }
+    footer p { margin: 0; }
+    .foot-main { font-size: 14px; font-weight: 800; color: #fcd34d; }
+    .foot-sub { font-size: 11.5px; color: rgba(207, 250, 254, 0.82); margin-top: 4px; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 18px; left: 18px; z-index: 60;
+      display: none; align-items: center; gap: 8px;
+      background: #0f172a; color: #fff; border: 1px solid #334155;
+      border-radius: 10px; padding: 10px 14px; font-size: 12.5px; font-weight: 600;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+    }
+    .toast.show { display: flex; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .main-split { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .card { padding: 14px; }
+      .hero { padding: 18px 0 22px; }
+    }
+
+    /* SINGLE-PAGE A3 PORTRAIT PRINT LAYOUT */
     @media print {
       @page {
-        size: A4 portrait;
-        margin: 10mm;
+        size: A3 portrait;
+        margin: 8mm;
       }
-
-      body {
+      html, body {
+        width: 100% !important;
+        height: auto !important;
         background: #ffffff !important;
         color: #0f172a !important;
         font-size: 11px !important;
-      }
-
-      .no-print {
-        display: none !important;
-      }
-
-      .surface-card,
-      .soft-box {
-        background: #ffffff !important;
-        border: 1px solid #cbd5e1 !important;
-        box-shadow: none !important;
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
-
-      .hero-gradient {
-        background: #0f2942 !important;
+        margin: 0 !important;
+        padding: 0 !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
-
-      .chart-wrapper {
-        height: 240px !important;
+      [data-theme="dark"] {
+        --bg-page: #ffffff;
+        --bg-card: #ffffff;
+        --bg-soft: #f8fafc;
+        --text-main: #0f172a;
+        --text-muted: #334155;
+        --text-subtle: #475569;
+        --border-color: #cbd5e1;
+        --alert-bg: #fffbeb;
+        --alert-border: #d97706;
+        --alert-title: #78350f;
+        --alert-box-bg: #ffffff;
+        --chart-grid: rgba(100, 116, 139, 0.22);
+        --chart-tick: #334155;
+        --chart-line: #0f3a57;
       }
-
-      main {
-        padding-top: 12px !important;
-        padding-bottom: 12px !important;
+      .no-print { display: none !important; }
+      .print-only { display: inline-flex !important; }
+      .container { max-width: 100% !important; padding: 0 !important; }
+      .hero {
+        background: #0f2942 !important;
+        border-radius: 12px !important;
+        padding: 14px 20px !important;
+        box-shadow: none !important;
       }
+      .hero-top { margin-bottom: 6px !important; }
+      .hero h1 { font-size: 25px !important; }
+      .hero-sub { font-size: 12px !important; margin-top: 3px !important; }
+      .hero-pills { margin-top: 10px !important; font-size: 11px !important; }
+      .pill { padding: 4px 11px !important; }
+      main.container { padding-top: 10px !important; padding-bottom: 0 !important; gap: 10px !important; }
+      .card, .alert-card {
+        box-shadow: none !important;
+        padding: 11px 14px !important;
+        border-radius: 10px !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .sec-head { margin-bottom: 8px !important; }
+      .sec-title { font-size: 14px !important; }
+      .sec-desc { font-size: 10.5px !important; }
+      .verse-row { padding-bottom: 8px !important; margin-bottom: 8px !important; }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 8px !important; }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; }
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+      .soft-box { padding: 8px 10px !important; break-inside: avoid; page-break-inside: avoid; }
+      .stat-lg { font-size: 16px !important; }
+      .stat-note { font-size: 10px !important; margin-top: 4px !important; }
+      .svg-chart-wrap svg { max-height: 205px !important; }
+      .main-split { grid-template-columns: 5fr 7fr !important; gap: 10px !important; }
+      .timeline { gap: 6px !important; }
+      .timeline::before { right: 14px !important; width: 2px !important; }
+      .tl-dot { width: 25px !important; height: 25px !important; font-size: 10px !important; border-width: 2px !important; margin-top: 5px !important; }
+      .tl-body { padding: 6px 9px !important; }
+      .tl-title { font-size: 10.5px !important; }
+      .tl-desc { font-size: 9.5px !important; line-height: 1.3 !important; }
+      .tl-elev { font-size: 9px !important; }
+      .gear-list { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 5px !important; }
+      .gear-row { padding: 5px 8px !important; gap: 6px !important; }
+      .gear-title { font-size: 9.8px !important; }
+      .gear-note { font-size: 8.8px !important; line-height: 1.25 !important; }
+      .gear-badge { font-size: 8.5px !important; padding: 0 5px !important; }
+      footer.hero { margin-top: 10px !important; padding: 9px 14px !important; border-radius: 10px !important; break-inside: avoid; }
+      .foot-main { font-size: 11.5px !important; }
+      .foot-sub { font-size: 9.5px !important; }
     }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-teal-200 selection:text-slate-900">
+<body>
 
-  <!-- Toast Notification -->
-  <div id="toast" role="status" aria-live="polite" class="no-print fixed bottom-5 left-5 z-50 hidden items-center gap-2 rounded-xl bg-slate-900 text-white border border-slate-700 px-4 py-2.5 text-sm font-medium shadow-xl">
-    <span id="toastIcon" aria-hidden="true">✓</span>
+  <div id="toast" class="toast no-print" role="status" aria-live="polite">
+    <span id="toastIcon">✓</span>
     <span id="toastText">انجام شد</span>
   </div>
 
   <!-- Hero Header -->
-  <header class="hero-gradient text-white shadow-lg">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-7 sm:py-10">
-      <!-- Top Controls Bar -->
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <div class="inline-flex items-center gap-2 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 px-3.5 py-1 text-xs sm:text-sm font-semibold">
-          <span class="w-2 h-2 rounded-full bg-emerald-300"></span>
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div class="hero-tag">
+          <span class="dot-green"></span>
           <span>برنامه کوهپیمایی زمستانی • تهران / البرز مرکزی</span>
         </div>
-
-        <div class="no-print flex flex-wrap items-center gap-2">
-          <button id="themeToggleBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 px-3 py-2 text-xs sm:text-sm font-semibold transition cursor-pointer" aria-label="تغییر تم روشن و تاریک">
+        <div class="hero-actions no-print">
+          <button id="themeToggleBtn" type="button" class="btn">
             <span id="themeIcon">🌙</span>
             <span id="themeLabel">حالت شب</span>
           </button>
-          <button id="copySummaryBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 px-3 py-2 text-xs sm:text-sm font-semibold transition cursor-pointer">
+          <button id="copySummaryBtn" type="button" class="btn">
             <span>📋</span>
             <span>کپی خلاصه</span>
           </button>
-          <button id="printBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 px-3.5 py-2 text-xs sm:text-sm font-bold transition shadow-sm cursor-pointer">
+          <button id="printBtn" type="button" class="btn btn-primary">
             <span>🖨️</span>
-            <span>چاپ / PDF</span>
+            <span>چاپ تک‌برگ A3 / PDF</span>
           </button>
         </div>
       </div>
 
-      <!-- Title Block -->
-      <div class="text-center max-w-3xl mx-auto">
-        <h1 class="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight leading-tight text-amber-300">
-          ولنجک تا ایستگاه ۲ توچال
-        </h1>
-        <p class="mt-2.5 text-sm sm:text-lg font-medium text-cyan-100">
-          برنامه سبک و امن صبحگاهی در مسیر برفی و یخ‌زده • حدود ۴۰۰ متر صعود
-        </p>
-
-        <!-- Key Date & Time Pills -->
-        <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs sm:text-sm font-bold tabular-nums">
-          <span class="inline-flex items-center gap-1.5 rounded-full bg-teal-600/90 border border-teal-400/40 px-4 py-2 shadow-sm">
-            <span>📅</span>
-            <span>جمعه ۱۱ دی ۱۴۰۵ (۱ ژانویه ۲۰۲۷)</span>
-          </span>
-          <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-500/90 text-slate-950 px-4 py-2 shadow-sm">
-            <span>⏱️</span>
-            <span id="headerTimeRange">۰۶:۴۵ تا ۱۰:۱۵ صبح</span>
-          </span>
-          <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 border border-white/25 px-4 py-2">
-            <span>⛰️</span>
-            <span>۱٬۸۰۰ م ← ۲٬۲۰۰ م</span>
-          </span>
+      <div class="hero-center">
+        <h1>ولنجک تا ایستگاه ۲ توچال</h1>
+        <p class="hero-sub">برنامه سبک و امن صبحگاهی در مسیر برفی و یخ‌زده • حدود ۴۰۰ متر صعود</p>
+        <div class="hero-pills tabular">
+          <span class="pill pill-teal">📅 جمعه ۱۱ دی ۱۴۰۵ (۱ ژانویه ۲۰۲۷)</span>
+          <span class="pill pill-amber">⏱️ <span id="headerTimeRange">۰۶:۴۵ تا ۱۰:۱۵ صبح</span></span>
+          <span class="pill">⛰️ ۱٬۸۰۰ م ← ۲٬۲۰۰ م</span>
         </div>
       </div>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 sm:space-y-8">
+  <main class="container">
 
-    <!-- Ferdowsi Couplet & Quick Route Specs -->
-    <section class="surface-card rounded-2xl p-5 sm:p-6">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-5 border-b" style="border-color: var(--border-color);">
-        <div class="text-right">
-          <p class="text-sm sm:text-base font-bold leading-relaxed">
-            «یکی کوه بُد نامش البرز کوه &nbsp; به خورشید نزدیک و دور از گروه»
-          </p>
-          <span class="text-xs text-subtle-custom mt-1 block">— حکیم ابوالقاسم فردوسی</span>
+    <!-- Ferdowsi Verse & Quick Route Specs -->
+    <section class="card">
+      <div class="verse-row">
+        <div>
+          <p class="verse-text">«یکی کوه بُد نامش البرز کوه &nbsp; به خورشید نزدیک و دور از گروه»</p>
+          <span class="verse-author">— حکیم ابوالقاسم فردوسی</span>
         </div>
-        <div class="text-xs sm:text-sm text-muted-custom md:max-w-md leading-relaxed">
-          گزینه جمع‌وجور، پناه‌دارتر و کم‌ریسک‌تر نسبت به صعود قله برای صبح جمعه پس از بارش چهارشنبه و پنجشنبه. هر لحظه امکان بازگشت ایمن وجود دارد.
-        </div>
+        <p class="verse-note">
+          گزینه‌ای جمع‌وجور، پناه‌دارتر و کم‌ریسک‌تر نسبت به قله توچال برای صبح جمعه پس از بارش چهارشنبه و پنجشنبه؛ با امکان بازگشت ایمن در هر نقطه از مسیر.
+        </p>
       </div>
-
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-5">
-        <div class="soft-box rounded-xl p-3.5 text-center">
-          <div class="text-xs text-subtle-custom mb-1">مبدا و مقصد</div>
-          <div class="text-sm sm:text-base font-extrabold">ولنجک ← ایستگاه ۲</div>
+      <div class="grid-4">
+        <div class="soft-box text-center">
+          <div class="stat-label">مبدا و مقصد</div>
+          <div class="stat-val">ولنجک ← ایستگاه ۲</div>
         </div>
-        <div class="soft-box rounded-xl p-3.5 text-center">
-          <div class="text-xs text-subtle-custom mb-1">افزایش ارتفاع</div>
-          <div class="text-sm sm:text-base font-extrabold text-teal-600 dark:text-teal-400 tabular-nums">~۴۰۰ متر</div>
+        <div class="soft-box text-center">
+          <div class="stat-label">افزایش ارتفاع</div>
+          <div class="stat-val tabular" style="color: var(--accent-teal);">~۴۰۰ متر</div>
         </div>
-        <div class="soft-box rounded-xl p-3.5 text-center">
-          <div class="text-xs text-subtle-custom mb-1">وضعیت مسیر</div>
-          <div class="text-sm sm:text-base font-extrabold text-amber-600 dark:text-amber-400">کوبیده / یخ‌زده</div>
+        <div class="soft-box text-center">
+          <div class="stat-label">وضعیت سطح مسیر</div>
+          <div class="stat-val" style="color: var(--accent-amber);">کوبیده / یخ‌زده</div>
         </div>
-        <div class="soft-box rounded-xl p-3.5 text-center">
-          <div class="text-xs text-subtle-custom mb-1">درجه سختی زمستانی</div>
-          <div class="text-sm sm:text-base font-extrabold text-sky-600 dark:text-sky-400 tabular-nums">۳ از ۱۰ (با یخ‌شکن)</div>
+        <div class="soft-box text-center">
+          <div class="stat-label">درجه سختی زمستانی</div>
+          <div class="stat-val tabular" style="color: var(--accent-sky);">۳ از ۱۰ (با یخ‌شکن)</div>
         </div>
       </div>
     </section>
 
-    <!-- Safety & Ice-Condition Alert Banner -->
-    <section class="rounded-2xl border-2 border-amber-500/70 bg-amber-50 dark:bg-amber-950/30 p-5 sm:p-6 shadow-sm" style="color: inherit;">
-      <div class="flex items-start gap-3">
-        <div class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center text-xl shrink-0 font-black">
-          ⚠️
-        </div>
-        <div class="space-y-2.5 flex-1">
-          <h2 class="text-base sm:text-lg font-black text-amber-900 dark:text-amber-300">
-            هشدار ایمنی، یخ‌زدگی و قانون بازگشت زودهنگام
-          </h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm leading-relaxed text-slate-800 dark:text-slate-200">
-            <div class="rounded-xl bg-white/80 dark:bg-slate-900/60 border border-amber-300/70 dark:border-amber-700/60 p-3">
-              <strong class="text-rose-700 dark:text-rose-400">مسیر یخ‌زده و لیز:</strong>
-              بخش ولنجک تا ایستگاه ۲ کوبیده و پرتردد است؛ پس از برف چهارشنبه–پنجشنبه و افت دمای جمعه صبح، سطح مسیر می‌تواند به‌شدت یخ‌زده و شیشه‌ای باشد. <strong>یخ‌شکن (Microspikes) الزامی است.</strong>
-            </div>
-            <div class="rounded-xl bg-white/80 dark:bg-slate-900/60 border border-amber-300/70 dark:border-amber-700/60 p-3">
-              <strong class="text-amber-800 dark:text-amber-300">قانون شروع زود و بازگشت قطعی:</strong>
-              حرکت راس <strong>۰۶:۴۵</strong> از پارکینگ ولنجک. سقف زمانی توقف در ایستگاه ۲ <strong>۰۹:۰۰</strong> است تا پیش از افت انرژی یا ازدحام مسیر برگشت، تا <strong>۱۰:۱۵–۱۰:۳۰</strong> به پارکینگ برسید.
-            </div>
+    <!-- Safety & Ice-Condition Alert -->
+    <section class="alert-card">
+      <div class="alert-icon">⚠️</div>
+      <div style="flex: 1;">
+        <h2 class="alert-title">هشدار ایمنی، یخ‌زدگی و قانون بازگشت زودهنگام</h2>
+        <div class="grid-2">
+          <div class="alert-subbox">
+            <strong style="color: var(--accent-rose);">مسیر یخ‌زده و لیز:</strong>
+            مسیر ولنجک تا ایستگاه ۲ کوبیده و پرتردد است؛ پس از برف چهارشنبه–پنجشنبه و افت دمای جمعه صبح، سطح مسیر می‌تواند به‌شدت یخ‌زده و شیشه‌ای باشد. <strong>یخ‌شکن (Microspikes) الزامی است.</strong>
           </div>
-          <p class="text-xs text-slate-700 dark:text-slate-300 pt-1">
-            در زمان استراحت در ایستگاه ۲ به‌سرعت دمای بدن افت می‌کند؛ بلافاصله پس از توقف، <strong>لایه گرم اضافه و دستکش خشک</strong> بپوشید و از فلاسک نوشیدنی داغ استفاده کنید.
-          </p>
+          <div class="alert-subbox">
+            <strong style="color: var(--accent-amber);">قانون شروع زود و بازگشت قطعی:</strong>
+            حرکت راس <strong id="safetyStartTime" class="tabular">۰۶:۴۵</strong> از پارکینگ ولنجک. سقف زمانی توقف در ایستگاه ۲ <strong id="safetyTurnaroundTime" class="tabular">۰۹:۰۰</strong> است تا پیش از افت انرژی یا ازدحام برگشت، تا <strong id="safetyReturnTime" class="tabular">۱۰:۱۵</strong> به پارکینگ برسید.
+          </div>
         </div>
+        <p class="alert-foot">
+          در توقف ایستگاه ۲ دمای بدن سریع افت می‌کند؛ بلافاصله پس از ایستادن <strong>لایه گرم اضافه و دستکش خشک</strong> بپوشید و از فلاسک نوشیدنی داغ استفاده کنید.
+        </p>
       </div>
     </section>
 
     <!-- Weather & Freezing-Level Dashboard -->
-    <section class="surface-card rounded-2xl p-5 sm:p-6">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
+    <section class="card">
+      <div class="sec-head">
         <div>
-          <h2 class="text-lg sm:text-xl font-extrabold flex items-center gap-2">
-            <span class="w-1.5 h-6 rounded-full bg-sky-500 inline-block"></span>
-            داشبورد شرایط جوی و خط انجماد (جمعه ۱۱ دی ۱۴۰۵)
-          </h2>
-          <p class="text-xs sm:text-sm text-subtle-custom mt-1">
-            مبتنی بر داده‌های تأییدشدهٔ هواکوه (havakouh.com) و گزارش‌های پیش‌بینی اخیر ارتفاعات شمال تهران
-          </p>
+          <h2 class="sec-title"><span class="bar bar-sky"></span>داشبورد شرایط جوی و خط انجماد (جمعه ۱۱ دی ۱۴۰۵)</h2>
+          <p class="sec-desc">مبتنی بر داده‌های تأییدشدهٔ هواکوه (havakouh.com) و گزارش‌های اخیر ارتفاعات شمال تهران</p>
         </div>
-        <span class="inline-flex items-center self-start sm:self-center gap-1.5 rounded-full bg-sky-100 text-sky-900 dark:bg-sky-900/50 dark:text-sky-200 border border-sky-300/60 dark:border-sky-700/60 px-3 py-1 text-xs font-bold">
-          <span>❄️</span>
-          <span>ریسک برف سبک تازه / یخ‌زدگی</span>
-        </span>
+        <span class="wx-chip">❄️ ریسک برف سبک تازه / یخ‌زدگی</span>
       </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <!-- Card 1: Freezing Level -->
-        <div class="soft-box rounded-xl p-4 border-r-4 border-r-sky-500">
-          <div class="text-xs text-subtle-custom font-medium">خط انجماد جمعه صبح</div>
-          <div class="text-2xl font-black text-sky-600 dark:text-sky-400 mt-1 tabular-nums">~۲٬۲۰۰ متر</div>
-          <p class="text-xs text-muted-custom mt-2 leading-relaxed">
-            هم‌تراز با ارتفاع ایستگاه ۲ توچال (havakouh.com). بالای این تراز هوا دائماً زیر صفر است.
-          </p>
+      <div class="grid-4">
+        <div class="soft-box accent-r-sky">
+          <div class="stat-label">خط انجماد جمعه صبح</div>
+          <div class="stat-lg tabular" style="color: var(--accent-sky);">~۲٬۲۰۰ متر</div>
+          <p class="stat-note">هم‌تراز با ارتفاع ایستگاه ۲ توچال (havakouh.com). بالای این تراز هوا دائماً زیر صفر است.</p>
         </div>
-
-        <!-- Card 2: Station 2 Cold Precaution -->
-        <div class="soft-box rounded-xl p-4 border-r-4 border-r-indigo-500">
-          <div class="text-xs text-subtle-custom font-medium">سرمای صبحگاهی ایستگاه ۲</div>
-          <div class="text-2xl font-black text-indigo-600 dark:text-indigo-400 mt-1 tabular-nums">۱۱− تا ۱۳− °C</div>
-          <p class="text-xs text-muted-custom mt-2 leading-relaxed">
-            بر اساس قرائت‌های سرد اخیر ایستگاه ۲؛ مبنای احتیاط برای انتخاب لایه‌بندی گرم و دستکش مناسب.
-          </p>
+        <div class="soft-box accent-r-indigo">
+          <div class="stat-label">سرمای صبحگاهی ایستگاه ۲</div>
+          <div class="stat-lg tabular" style="color: var(--accent-indigo);">۱۱− تا ۱۳− °C</div>
+          <p class="stat-note">بر اساس قرائت‌های سرد اخیر ایستگاه ۲؛ مبنای احتیاط برای انتخاب لایه‌بندی گرم و دستکش مناسب.</p>
         </div>
-
-        <!-- Card 3: Comparison with Tochal Summit -->
-        <div class="soft-box rounded-xl p-4 border-r-4 border-r-teal-500">
-          <div class="text-xs text-subtle-custom font-medium">مقایسه با قله توچال (۳٬۹۶۴ م)</div>
-          <div class="text-2xl font-black text-teal-600 dark:text-teal-400 mt-1 tabular-nums">۱۲− تا ۱۷− °C</div>
-          <p class="text-xs text-muted-custom mt-2 leading-relaxed">
-            ایستگاه ۲ نسبت به قله توچال باد و درمعرض‌بودنِ بسیار کمتری دارد و حاشیه ایمنی بالاتری می‌سازد.
-          </p>
+        <div class="soft-box accent-r-teal">
+          <div class="stat-label">مقایسه با قله توچال (۳٬۹۶۴ م)</div>
+          <div class="stat-lg tabular" style="color: var(--accent-teal);">۱۲− تا ۱۷− °C</div>
+          <p class="stat-note">ایستگاه ۲ نسبت به قله توچال باد و درمعرض‌بودنِ بسیار کمتری دارد و حاشیه ایمنی بالاتری می‌سازد.</p>
         </div>
-
-        <!-- Card 4: Fresh Snow / Frost Risk -->
-        <div class="soft-box rounded-xl p-4 border-r-4 border-r-amber-500">
-          <div class="text-xs text-subtle-custom font-medium">بارش قبلی و سطح مسیر</div>
-          <div class="text-xl font-black text-amber-600 dark:text-amber-400 mt-1">برف تازه + افت دما</div>
-          <p class="text-xs text-muted-custom mt-2 leading-relaxed">
-            پس از بارش چهارشنبه–پنجشنبه و افت دمای جمعه، خطر لایه یخ پنهان و برفک صبحگاهی وجود دارد.
-          </p>
+        <div class="soft-box accent-r-amber">
+          <div class="stat-label">بارش قبلی و سطح مسیر</div>
+          <div class="stat-lg" style="color: var(--accent-amber); font-size: 18px;">برف تازه + افت دما</div>
+          <p class="stat-note">پس از بارش چهارشنبه–پنجشنبه و افت دمای جمعه، خطر لایه یخ پنهان و برفک صبحگاهی وجود دارد.</p>
         </div>
       </div>
-
-      <!-- Mandatory Safety Pill Summary -->
-      <div class="mt-4 pt-4 border-t flex flex-wrap items-center gap-2 text-xs font-semibold" style="border-color: var(--border-color);">
-        <span class="text-subtle-custom ml-1">اقلام حیاتی این هوا:</span>
-        <span class="rounded-lg bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300 border border-rose-300/60 dark:border-rose-700/50 px-2.5 py-1">یخ‌شکن (الزامی)</span>
-        <span class="rounded-lg bg-amber-100 text-amber-900 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-300/60 dark:border-amber-700/50 px-2.5 py-1">لایه گرم اضافه</span>
-        <span class="rounded-lg bg-sky-100 text-sky-900 dark:bg-sky-950/60 dark:text-sky-300 border border-sky-300/60 dark:border-sky-700/50 px-2.5 py-1">دستکش زمستانی</span>
-        <span class="rounded-lg bg-teal-100 text-teal-900 dark:bg-teal-950/60 dark:text-teal-300 border border-teal-300/60 dark:border-teal-700/50 px-2.5 py-1">فلاسک چای داغ</span>
-        <span class="rounded-lg bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-200 border border-slate-300/70 dark:border-slate-600/60 px-2.5 py-1">باتوم کوهنوردی</span>
+      <div class="tag-row">
+        <span class="stat-label" style="margin-left: 4px;">اقلام حیاتی این هوا:</span>
+        <span class="tag tag-req">یخ‌شکن (الزامی)</span>
+        <span class="tag tag-rec">لایه گرم اضافه</span>
+        <span class="tag tag-opt">دستکش زمستانی</span>
+        <span class="tag tag-std">فلاسک چای داغ</span>
+        <span class="tag tag-opt">باتوم کوهنوردی</span>
       </div>
     </section>
 
-    <!-- Route Elevation & Timing Chart -->
-    <section class="surface-card rounded-2xl p-5 sm:p-6">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+    <!-- Native Responsive SVG Elevation & Timing Profile (Zero External Dependencies) -->
+    <section class="card">
+      <div class="sec-head">
         <div>
-          <h2 class="text-lg sm:text-xl font-extrabold flex items-center gap-2">
-            <span class="w-1.5 h-6 rounded-full bg-teal-500 inline-block"></span>
-            پروفایل ارتفاع و زمان‌بندی مسیر
-          </h2>
-          <p class="text-xs sm:text-sm text-subtle-custom mt-1">
-            نمودار صعود از ولنجک (۱٬۸۰۰ م) به ایستگاه ۲ (۲٬۲۰۰ م) و بازگشت، همراه با خط مرجع انجماد
-          </p>
+          <h2 class="sec-title"><span class="bar bar-teal"></span>پروفایل ارتفاع و زمان‌بندی مسیر</h2>
+          <p class="sec-desc">نمودار برداری صعود از ولنجک (۱٬۸۰۰ م) به ایستگاه ۲ (۲٬۲۰۰ م) و بازگشت، همراه با خط مرجع انجماد</p>
         </div>
-        <div class="flex flex-wrap items-center gap-3 text-xs font-bold">
-          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-teal-500"></span>صعود</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>توقف ایستگاه ۲</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-orange-600"></span>فرود</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-4 h-0.5 border-t-2 border-dashed border-sky-500 inline-block"></span>خط انجماد (۲٬۲۰۰ م)</span>
+        <div class="legend">
+          <span class="legend-item"><span class="ldot" style="background:#0d9488;"></span>صعود</span>
+          <span class="legend-item"><span class="ldot" style="background:#f59e0b;"></span>توقف ایستگاه ۲</span>
+          <span class="legend-item"><span class="ldot" style="background:#ea580c;"></span>فرود</span>
+          <span class="legend-item"><span class="lline"></span>خط انجماد (۲٬۲۰۰ م)</span>
         </div>
       </div>
-
-      <div class="chart-wrapper relative h-72 sm:h-80 w-full">
-        <canvas id="routeChart"></canvas>
+      <div class="svg-chart-wrap" id="chartWrap">
+        <svg id="elevSvg" viewBox="0 0 960 270" role="img" aria-label="نمودار ارتفاع و زمان‌بندی ولنجک تا ایستگاه ۲ توچال"></svg>
+        <div id="chartTooltip" class="chart-tooltip"></div>
       </div>
     </section>
 
-    <!-- Interactive Grid: Timeline + Gear Checklist -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-      <!-- Timeline Column -->
-      <section class="surface-card rounded-2xl p-5 sm:p-6 lg:col-span-5">
-        <div class="flex flex-col gap-3 mb-5">
-          <div>
-            <h2 class="text-lg sm:text-xl font-extrabold flex items-center gap-2">
-              <span class="w-1.5 h-6 rounded-full bg-amber-500 inline-block"></span>
-              زمان‌بندی صبح جمعه
-            </h2>
-            <p class="text-xs text-subtle-custom mt-1">
-              با انتخاب ریتم حرکت، ساعت‌های تخمینی به‌روزرسانی می‌شوند.
-            </p>
+    <!-- Main Split: Timeline + Interactive Gear Checklist -->
+    <div class="main-split">
+      <!-- Timeline -->
+      <section class="card">
+        <div style="margin-bottom: 12px;">
+          <h2 class="sec-title"><span class="bar bar-amber"></span>زمان‌بندی صبح جمعه</h2>
+          <p class="sec-desc">با تغییر «ساعت شروع» یا «ریتم حرکت»، کل زمان‌بندی و نمودار خودکار جابه‌جا می‌شوند.</p>
+          <div class="controls-row no-print">
+            <div class="pace-group" role="group" aria-label="انتخاب ریتم حرکت">
+              <button type="button" data-pace="slow" class="pace-btn">آرام (ریکاوری)</button>
+              <button type="button" data-pace="normal" class="pace-btn active">معمولی</button>
+              <button type="button" data-pace="fast" class="pace-btn">تند</button>
+            </div>
+            <label for="startTimeInput" class="time-picker-label">
+              <span class="stat-label">ساعت شروع:</span>
+              <input id="startTimeInput" type="time" value="06:45" dir="ltr" aria-label="ساعت شروع حرکت از ولنجک" />
+            </label>
           </div>
-
-          <!-- Pace Selector -->
-          <div class="no-print flex flex-wrap gap-1.5" role="group" aria-label="انتخاب ریتم حرکت">
-            <button type="button" data-pace="slow" class="pace-btn soft-box rounded-lg px-2.5 py-1.5 text-xs font-bold transition cursor-pointer">آرام (ریکاوری)</button>
-            <button type="button" data-pace="normal" class="pace-btn active soft-box rounded-lg px-2.5 py-1.5 text-xs font-bold transition cursor-pointer">معمولی</button>
-            <button type="button" data-pace="fast" class="pace-btn soft-box rounded-lg px-2.5 py-1.5 text-xs font-bold transition cursor-pointer">تند</button>
+          <div id="printScheduleMeta" class="print-only tabular" style="margin-top: 6px; font-size: 10px; font-weight: 700; color: #334155;">
+            ریتم: معمولی • ساعت شروع: ۰۶:۴۵ • بازگشت: ۱۰:۱۵
           </div>
         </div>
-
-        <div id="timelineContainer" class="timeline-line relative space-y-4 pr-1">
-          <!-- Populated dynamically via JS -->
-        </div>
+        <div id="timelineContainer" class="timeline"></div>
       </section>
 
-      <!-- Interactive Gear Checklist Column -->
-      <section class="surface-card rounded-2xl p-5 sm:p-6 lg:col-span-7">
-        <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+      <!-- Gear Checklist -->
+      <section class="card">
+        <div class="sec-head" style="margin-bottom: 10px;">
           <div>
-            <h2 class="text-lg sm:text-xl font-extrabold flex items-center gap-2">
-              <span class="w-1.5 h-6 rounded-full bg-rose-500 inline-block"></span>
-              چک‌لیست تعاملی تجهیزات
-            </h2>
-            <p class="text-xs text-subtle-custom mt-1">
-              وضعیت تیک‌خورده‌ها خودکار در مرورگر ذخیره می‌شود (localStorage).
-            </p>
+            <h2 class="sec-title"><span class="bar bar-rose"></span>چک‌لیست تعاملی تجهیزات</h2>
+            <p class="sec-desc">وضعیت تیک‌خورده‌ها خودکار در مرورگر ذخیره می‌شود (localStorage).</p>
           </div>
-
-          <button id="resetChecklistBtn" type="button" class="no-print soft-box rounded-lg px-2.5 py-1.5 text-xs font-semibold text-subtle-custom hover:text-rose-600 transition cursor-pointer">
-            بازنشانی
-          </button>
+          <button id="resetChecklistBtn" type="button" class="btn-ghost no-print">بازنشانی</button>
         </div>
 
-        <!-- Inline Reset Confirmation (replaces confirm()) -->
-        <div id="resetConfirmBar" class="no-print hidden mb-4 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-700 p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span class="font-semibold text-rose-800 dark:text-rose-300">همه تیک‌های چک‌لیست پاک شوند؟</span>
-          <div class="flex items-center gap-2">
-            <button id="confirmResetYes" type="button" class="rounded-lg bg-rose-600 hover:bg-rose-700 text-white px-3 py-1 font-bold cursor-pointer">بله، پاک شود</button>
-            <button id="confirmResetNo" type="button" class="rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 px-3 py-1 font-semibold cursor-pointer">انصراف</button>
+        <div id="resetConfirmBar" class="reset-bar no-print">
+          <span>همه تیک‌های چک‌لیست پاک شوند؟</span>
+          <div style="display:flex; gap:6px;">
+            <button id="confirmResetYes" type="button" class="btn-sm-danger">بله، پاک شود</button>
+            <button id="confirmResetNo" type="button" class="btn-sm-cancel">انصراف</button>
           </div>
         </div>
 
-        <!-- Progress Bar -->
-        <div class="mb-4">
-          <div class="flex items-center justify-between text-xs font-bold mb-1.5 tabular-nums">
-            <span id="gearProgressText">۰ از ۰ مورد آماده است</span>
-            <span id="gearProgressPct" class="text-teal-600 dark:text-teal-400">۰٪</span>
-          </div>
-          <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
-            <div id="gearProgressBar" class="h-full bg-gradient-to-l from-teal-500 to-sky-500 transition-all duration-300 rounded-full" style="width: 0%;"></div>
-          </div>
+        <div class="prog-head tabular">
+          <span id="gearProgressText">۰ از ۰ مورد آماده است</span>
+          <span id="gearProgressPct" style="color: var(--accent-teal);">۰٪</span>
+        </div>
+        <div class="prog-track">
+          <div id="gearProgressBar" class="prog-fill"></div>
         </div>
 
-        <!-- Category Filters -->
-        <div id="filterBar" class="no-print flex flex-wrap gap-1.5 mb-4">
-          <button type="button" data-filter="all" class="filter-pill active soft-box rounded-full px-3 py-1 text-xs font-bold transition cursor-pointer">همه</button>
-          <button type="button" data-filter="mandatory" class="filter-pill soft-box rounded-full px-3 py-1 text-xs font-bold transition cursor-pointer">الزامی‌ها</button>
-          <button type="button" data-filter="clothing" class="filter-pill soft-box rounded-full px-3 py-1 text-xs font-bold transition cursor-pointer">پوشاک و گرما</button>
-          <button type="button" data-filter="nutrition" class="filter-pill soft-box rounded-full px-3 py-1 text-xs font-bold transition cursor-pointer">تغذیه</button>
-          <button type="button" data-filter="safety" class="filter-pill soft-box rounded-full px-3 py-1 text-xs font-bold transition cursor-pointer">ایمنی و جانبی</button>
-          <button type="button" data-filter="pending" class="filter-pill soft-box rounded-full px-3 py-1 text-xs font-bold transition cursor-pointer">باقی‌مانده</button>
+        <div id="filterBar" class="filter-row no-print">
+          <button type="button" data-filter="all" class="filter-pill active">همه</button>
+          <button type="button" data-filter="mandatory" class="filter-pill">الزامی‌ها</button>
+          <button type="button" data-filter="clothing" class="filter-pill">پوشاک و گرما</button>
+          <button type="button" data-filter="nutrition" class="filter-pill">تغذیه</button>
+          <button type="button" data-filter="safety" class="filter-pill">ایمنی و جانبی</button>
+          <button type="button" data-filter="pending" class="filter-pill">باقی‌مانده</button>
         </div>
 
-        <!-- Gear List -->
-        <ul id="gearList" class="space-y-2">
-          <!-- Populated dynamically via JS -->
-        </ul>
+        <ul id="gearList" class="gear-list"></ul>
 
-        <!-- Add Custom Gear Form -->
-        <form id="addGearForm" class="no-print mt-4 pt-4 border-t flex flex-col sm:flex-row gap-2" style="border-color: var(--border-color);">
-          <input id="customGearInput" type="text" maxlength="70" placeholder="افزودن وسیله دلخواه (مثلاً عینک ذخیره، قرص سرماخوردگی...)" class="soft-box flex-1 rounded-xl px-3.5 py-2 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-teal-500" />
-          <select id="customGearCat" class="soft-box rounded-xl px-3 py-2 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-teal-500 cursor-pointer">
+        <form id="addGearForm" class="add-form no-print">
+          <input id="customGearInput" type="text" maxlength="70" class="add-input" placeholder="افزودن وسیله دلخواه..." />
+          <select id="customGearCat" class="add-select">
             <option value="safety">ایمنی و جانبی</option>
             <option value="clothing">پوشاک و گرما</option>
             <option value="nutrition">تغذیه</option>
           </select>
-          <button type="submit" class="rounded-xl bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 text-xs sm:text-sm font-bold transition cursor-pointer shrink-0">
-            + افزودن
-          </button>
+          <button type="submit" class="add-btn">+ افزودن</button>
         </form>
       </section>
     </div>
 
-    <!-- Practical Trail Notes & Emergency Box -->
-    <section class="surface-card rounded-2xl p-5 sm:p-6">
-      <h2 class="text-base sm:text-lg font-extrabold flex items-center gap-2 mb-4">
-        <span class="w-1.5 h-6 rounded-full bg-indigo-500 inline-block"></span>
-        نکات اجرایی مسیر ولنجک ← ایستگاه ۲
-      </h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm leading-relaxed">
-        <div class="soft-box rounded-xl p-4">
-          <div class="font-bold mb-1.5">🥾 انتخاب مسیر و تعادل</div>
-          <p class="text-muted-custom">
-            جاده خاکی–آسفالت سمت راست در ساعات اولیه صبح بیشتر سایه و یخ‌زده است؛ در قسمت‌های پاکوب برفی با گام کوتاه و باتوم حرکت کنید و پیش از شیب‌های یخی یخ‌شکن را ببندید.
-          </p>
+    <!-- Practical Trail Notes -->
+    <section class="card">
+      <h2 class="sec-title" style="margin-bottom: 10px;"><span class="bar bar-indigo"></span>نکات اجرایی مسیر ولنجک ← ایستگاه ۲</h2>
+      <div class="grid-3">
+        <div class="soft-box">
+          <div class="stat-val" style="font-size: 13.5px; margin-bottom: 4px;">🥾 انتخاب مسیر و تعادل</div>
+          <p class="stat-note">جاده خاکی–آسفالت سمت راست در ساعات اولیه صبح بیشتر سایه و یخ‌زده است؛ در بخش‌های پاکوب برفی با گام کوتاه و باتوم حرکت کنید و پیش از شیب‌های یخی یخ‌شکن را ببندید.</p>
         </div>
-        <div class="soft-box rounded-xl p-4">
-          <div class="font-bold mb-1.5">☕ استراحت هوشمند در سرما</div>
-          <p class="text-muted-custom">
-            توقف در ایستگاه ۲ را بیش از ۲۵ تا ۳۰ دقیقه کش ندهید. قبل از سرد شدن بدن، لایه گرم اضافه را بپوشید، نوشیدنی داغ بخورید و برای فرود دوباره بند کفش و یخ‌شکن را چک کنید.
-          </p>
+        <div class="soft-box">
+          <div class="stat-val" style="font-size: 13.5px; margin-bottom: 4px;">☕ استراحت هوشمند در سرما</div>
+          <p class="stat-note">توقف در ایستگاه ۲ را بیش از ۲۵ تا ۳۰ دقیقه کش ندهید. قبل از سرد شدن بدن، لایه گرم اضافه بپوشید، نوشیدنی داغ بخورید و برای فرود دوباره بند کفش و یخ‌شکن را چک کنید.</p>
         </div>
-        <div class="soft-box rounded-xl p-4">
-          <div class="font-bold mb-1.5">📱 باتری و اطلاع‌رسانی</div>
-          <p class="text-muted-custom">
-            سرمای زیر صفر باتری گوشی را سریع خالی می‌کند؛ گوشی و پاوربانک را نزدیک لایه داخلی نگه دارید. پیش از حرکت، ساعت برگشت را به یک نفر اطلاع دهید (امداد کوهستان: ۱۱۵ / ۱۱۲).
-          </p>
+        <div class="soft-box">
+          <div class="stat-val" style="font-size: 13.5px; margin-bottom: 4px;">📱 باتری و اطلاع‌رسانی</div>
+          <p class="stat-note">سرمای زیر صفر باتری گوشی را سریع خالی می‌کند؛ گوشی و پاوربانک را نزدیک لایه داخلی نگه دارید. پیش از حرکت ساعت برگشت را اطلاع دهید (امداد کوهستان: ۱۱۵ / ۱۱۲).</p>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Clean Personal Footer -->
-  <footer class="hero-gradient text-white mt-8 py-6 px-4 text-center">
-    <p class="text-sm sm:text-base font-bold text-amber-300">
-      جمع‌بندی: حرکت ۰۶:۴۵ از ولنجک • ایستگاه ۲ (~۲٬۲۰۰ م) • بازگشت قطعی تا ۱۰:۱۵–۱۰:۳۰
-    </p>
-    <p class="text-xs text-cyan-100/80 mt-1.5">
-      طراحی‌شده برای برنامه‌ریزی شخصی جمعه ۱۱ دی ۱۴۰۵ (۱ ژانویه ۲۰۲۷) • مبتنی بر نسخهٔ قبلی ولنجک و داده‌های هواکوه
-    </p>
+  <footer class="hero">
+    <div class="container">
+      <p id="footerTimeSummary" class="foot-main tabular">جمع‌بندی: حرکت ۰۶:۴۵ از ولنجک • ایستگاه ۲ (~۲٬۲۰۰ م) • بازگشت قطعی تا ۱۰:۱۵</p>
+      <p class="foot-sub">برنامه‌ریزی شخصی جمعه ۱۱ دی ۱۴۰۵ (۱ ژانویه ۲۰۲۷) • مبتنی بر نسخهٔ قبلی ولنجک و داده‌های هواکوه</p>
+    </div>
   </footer>
 
   <script>
     (function () {
       'use strict';
 
-      const STORAGE_KEY_GEAR = 'tochal_st2_14051011_gear_v2';
-      const STORAGE_KEY_CUSTOM = 'tochal_st2_14051011_custom_v2';
-      const STORAGE_KEY_TIMELINE = 'tochal_st2_14051011_timeline_v2';
-      const STORAGE_KEY_THEME = 'tochal_st2_14051011_theme_v2';
-      const STORAGE_KEY_PACE = 'tochal_st2_14051011_pace_v2';
+      var K_GEAR = 'tochal_st2_14051011_gear_v3';
+      var K_CUSTOM = 'tochal_st2_14051011_custom_v3';
+      var K_TL = 'tochal_st2_14051011_timeline_v3';
+      var K_THEME = 'tochal_st2_14051011_theme_v3';
+      var K_PACE = 'tochal_st2_14051011_pace_v3';
+      var K_START = 'tochal_st2_14051011_start_time_v3';
 
-      // Safe localStorage wrapper
       function loadStore(key, fallback) {
         try {
-          const raw = localStorage.getItem(key);
+          var raw = localStorage.getItem(key);
           return raw ? JSON.parse(raw) : fallback;
-        } catch (err) {
-          return fallback;
-        }
+        } catch (e) { return fallback; }
+      }
+      function saveStore(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+      }
+      function toFa(val) {
+        var d = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+        return String(val).replace(/\d/g, function (c) { return d[Number(c)]; });
+      }
+      function esc(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       }
 
-      function saveStore(key, value) {
-        try {
-          localStorage.setItem(key, JSON.stringify(value));
-        } catch (err) {
-          // Ignore storage quota/sandbox restrictions
-        }
-      }
-
-      function toFaDigits(value) {
-        const fa = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
-        return String(value).replace(/\d/g, function (d) { return fa[Number(d)]; });
-      }
-
-      let toastTimer = null;
-      function showToast(message, icon) {
-        const toast = document.getElementById('toast');
-        const toastText = document.getElementById('toastText');
-        const toastIcon = document.getElementById('toastIcon');
-        if (!toast || !toastText) return;
-        toastText.textContent = message;
-        if (toastIcon) toastIcon.textContent = icon || '✓';
-        toast.classList.remove('hidden');
-        toast.classList.add('flex');
+      var toastTimer = null;
+      function showToast(msg, icon) {
+        var t = document.getElementById('toast');
+        var tx = document.getElementById('toastText');
+        var ti = document.getElementById('toastIcon');
+        if (!t || !tx) return;
+        tx.textContent = msg;
+        if (ti) ti.textContent = icon || '✓';
+        t.classList.add('show');
         if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          toast.classList.add('hidden');
-          toast.classList.remove('flex');
-        }, 2800);
+        toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
       }
 
-      // Default Gear List (strictly grounded for icy Friday morning Station 2)
-      const DEFAULT_GEAR = [
+      var DEFAULT_GEAR = [
         { id: 'microspikes', title: 'یخ‌شکن (Microspikes)', category: 'safety', priority: 'الزامی', note: 'برای مسیر کوبیده و یخ‌زده ولنجک تا ایستگاه ۲ حیاتی است.' },
         { id: 'boots', title: 'کفش کوهنوردی ساق‌دار ضدآب', category: 'clothing', priority: 'الزامی', note: 'با آج سالم و کفی مناسب برف و یخ.' },
         { id: 'poles', title: 'باتوم کوهنوردی (جفت)', category: 'safety', priority: 'الزامی', note: 'حفظ تعادل روی یخ و کاهش فشار زانو در فرود.' },
@@ -598,406 +887,362 @@
         { id: 'gloves', title: 'دستکش زمستانی + دستکش نازک اضافه', category: 'clothing', priority: 'الزامی', note: 'پیشگیری از سرمازدگی انگشتان در سرمای زیر صفر.' },
         { id: 'thermos', title: 'فلاسک چای یا نوشیدنی داغ (۰.۷۵ لیتر)', category: 'nutrition', priority: 'الزامی', note: 'کمک به حفظ گرمای بدن در توقف ایستگاه ۲.' },
         { id: 'base_shell', title: 'بیس‌لایر تنفسی و بادگیر/گورتکس', category: 'clothing', priority: 'الزامی', note: 'جلوگیری از تعریق زیاد در صعود و نفوذ سوز باد.' },
-        { id: 'hat_buff', title: 'کلاه پشمی و باف (دستمال گردن)', category: 'clothing', priority: 'الزامی', note: 'حفظ گرمای سر و گوش‌ها در ساعت ۰۶:۴۵ صبح.' },
+        { id: 'hat_buff', title: 'کلاه پشمی و باف (دستمال گردن)', category: 'clothing', priority: 'الزامی', note: 'حفظ گرمای سر و گوش‌ها در هوای سرد صبح.' },
         { id: 'socks', title: 'جوراب پشمی کوهنوردی (و یک جفت اضافه)', category: 'clothing', priority: 'توصیه', note: 'برای گرم ماندن پا در هوای زیر صفر.' },
         { id: 'breakfast', title: 'صبحانه سبک و میان‌وعده پرانرژی', category: 'nutrition', priority: 'توصیه', note: 'خرما، آجیل، شکلات یا ساندویچ سبک.' },
-        { id: 'water', title: 'بطری آب آشامیدنی (داخل کوله)', category: 'nutrition', priority: 'توصیه', note: 'برای جلوگیری از یخ‌زدن شلنگ یا درب، داخل کوله باشد.' },
+        { id: 'water', title: 'بطری آب آشامیدنی (داخل کوله)', category: 'nutrition', priority: 'توصیه', note: 'برای جلوگیری از یخ‌زدن درب، داخل کوله بماند.' },
         { id: 'sit_pad', title: 'زیرانداز عایق فومی انفرادی', category: 'safety', priority: 'توصیه', note: 'جهت نشستن در زمان صرف صبحانه و چای.' },
-        { id: 'headlamp', title: 'هدلایت با باتری پر', category: 'safety', priority: 'توصیه', note: 'اطمینان از دید کامل در شروع ۰۶:۴۵ صبح.' },
-        { id: 'sunglasses', title: 'عینک آفتابی و ضدآفتاب', category: 'safety', priority: 'توصیه', note: 'بازتاب نور آفتاب از سطح برف در ساعات بازگشت.' },
+        { id: 'headlamp', title: 'هدلایت با باتری پر', category: 'safety', priority: 'توصیه', note: 'اطمینان از دید کامل در شروع زودهنگام صبح.' },
+        { id: 'sunglasses', title: 'عینک آفتابی و ضدآفتاب', category: 'safety', priority: 'توصیه', note: 'بازتاب نور آفتاب از برف در مسیر بازگشت.' },
         { id: 'powerbank', title: 'پاوربانک و کابل گوشی (نزدیک بدن)', category: 'safety', priority: 'جانبی', note: 'حفاظت از تخلیه سریع باتری در سرمای صبح.' },
         { id: 'firstaid', title: 'کیت کمک‌های اولیه کوچک، سوت و پتوی نجات', category: 'safety', priority: 'توصیه', note: 'همراه همیشگی در برنامه‌های زمستانی.' },
         { id: 'backpack', title: 'کوله‌پشتی سبک (۲۰ تا ۲۵ لیتر)', category: 'safety', priority: 'معمولی', note: 'دارای بند سینه و کمر استاندارد.' }
       ];
 
-      // Timeline Profiles by Pace
-      const PACE_PROFILES = {
+      var PACE_PROFILES = {
         slow: {
-          range: '۰۶:۴۵ تا ۱۰:۴۵ صبح',
+          labelFa: 'آرام (ریکاوری)',
           points: [
-            { id: 'start', time: '۰۶:۴۵', elev: 1800, title: 'شروع از پارکینگ ولنجک', desc: 'بررسی یخ‌شکن، لایه تنفسی و بستن بند کفش پیش از حرکت.', phase: 'ascent' },
-            { id: 'bam', time: '۰۷:۱۰', elev: 1880, title: 'ورودی مسیر / بام تهران', desc: 'گرم‌شدن اولیه بدن با گام آرام و ریتم تنفسی یکنواخت.', phase: 'ascent' },
-            { id: 'st1', time: '۰۷:۴۰', elev: 1950, title: 'عبور از ایستگاه ۱ تله‌کابین', desc: 'ارزیابی وضعیت یخ‌زدگی زمین؛ در صورت نیاز نصب یخ‌شکن.', phase: 'ascent' },
-            { id: 'cheshmeh', time: '۰۸:۱۵', elev: 2050, title: 'حوالی چشمه', desc: 'جرعه‌ای نوشیدنی و تنظیم باتوم برای شیب‌های باقی‌مانده.', phase: 'ascent' },
-            { id: 'st2', time: '۰۸:۵۵', elev: 2200, title: 'رسیدن به ایستگاه ۲ توچال', desc: 'بلافاصله پوشیدن لایه گرم اضافه و دستکش خشک. استراحت کوتاه.', phase: 'rest' },
-            { id: 'turnaround', time: '۰۹:۲۰', elev: 2200, title: 'پایان توقف و آغاز فرود', desc: 'کنترل محکم بودن یخ‌شکن و آغاز بازگشت ایمن و کنترل‌شده.', phase: 'descent' },
-            { id: 'down_st1', time: '۱۰:۰۰', elev: 1950, title: 'عبور از ایستگاه ۱ در مسیر برگشت', desc: 'احتیاط ویژه روی بخش‌های سایه و یخ‌زده در فرود.', phase: 'descent' },
-            { id: 'finish', time: '۱۰:۴۵', elev: 1800, title: 'بازگشت به پارکینگ ولنجک', desc: 'پایان برنامه، تعویض جوراب/لباس خشک و حرکت به سمت خانه.', phase: 'descent' }
+            { id: 'start', short: 'ولنجک', offsetMin: 0, elev: 1800, title: 'شروع از پارکینگ ولنجک', desc: 'بررسی یخ‌شکن، لایه تنفسی و بستن بند کفش پیش از حرکت.', phase: 'ascent' },
+            { id: 'bam', short: 'بام تهران', offsetMin: 25, elev: 1880, title: 'ورودی مسیر / بام تهران', desc: 'گرم‌شدن اولیه بدن با گام آرام و ریتم تنفسی یکنواخت.', phase: 'ascent' },
+            { id: 'st1', short: 'ایستگاه ۱', offsetMin: 55, elev: 1950, title: 'عبور از ایستگاه ۱ تله‌کابین', desc: 'ارزیابی یخ‌زدگی زمین؛ در صورت نیاز نصب یخ‌شکن.', phase: 'ascent' },
+            { id: 'cheshmeh', short: 'چشمه', offsetMin: 90, elev: 2050, title: 'حوالی چشمه', desc: 'جرعه‌ای نوشیدنی و تنظیم باتوم برای شیب‌های باقی‌مانده.', phase: 'ascent' },
+            { id: 'st2', short: 'ایستگاه ۲', offsetMin: 130, elev: 2200, title: 'رسیدن به ایستگاه ۲ توچال', desc: 'پوشیدن فوری لایه گرم اضافه و دستکش خشک؛ استراحت کوتاه.', phase: 'rest' },
+            { id: 'turnaround', short: 'شروع فرود', offsetMin: 155, elev: 2200, title: 'پایان توقف و آغاز فرود', desc: 'کنترل محکم بودن یخ‌شکن و آغاز بازگشت کنترل‌شده.', phase: 'descent' },
+            { id: 'down_st1', short: 'ایستگاه ۱', offsetMin: 195, elev: 1950, title: 'عبور از ایستگاه ۱ (برگشت)', desc: 'احتیاط ویژه روی بخش‌های سایه و یخ‌زده در فرود.', phase: 'descent' },
+            { id: 'finish', short: 'پایان ولنجک', offsetMin: 240, elev: 1800, title: 'بازگشت به پارکینگ ولنجک', desc: 'پایان برنامه و تعویض جوراب/لباس خشک.', phase: 'descent' }
           ]
         },
         normal: {
-          range: '۰۶:۴۵ تا ۱۰:۱۵ صبح',
+          labelFa: 'معمولی',
           points: [
-            { id: 'start', time: '۰۶:۴۵', elev: 1800, title: 'شروع از پارکینگ ولنجک', desc: 'بررسی یخ‌شکن، لایه تنفسی و بستن بند کفش پیش از حرکت.', phase: 'ascent' },
-            { id: 'bam', time: '۰۷:۰۵', elev: 1880, title: 'ورودی مسیر / بام تهران', desc: 'شروع آرام در دقایق نخست تا تنظیم دمای بدن.', phase: 'ascent' },
-            { id: 'st1', time: '۰۷:۳۰', elev: 1950, title: 'عبور از ایستگاه ۱ تله‌کابین', desc: 'چک کردن وضعیت برف و یخ سطح مسیر و نصب یخ‌شکن در صورت لزوم.', phase: 'ascent' },
-            { id: 'cheshmeh', time: '۰۸:۰۰', elev: 2050, title: 'حوالی چشمه', desc: 'توقف کوتاه ۱ دقیقه‌ای برای تنظیم لایه‌ها و نوشیدن آب.', phase: 'ascent' },
-            { id: 'st2', time: '۰۸:۳۰', elev: 2200, title: 'رسیدن به ایستگاه ۲ توچال', desc: 'توقف ۲۵ تا ۳۰ دقیقه؛ پوشیدن لایه گرم اضافه، چای داغ و صبحانه سبک.', phase: 'rest' },
-            { id: 'turnaround', time: '۰۹:۰۰', elev: 2200, title: 'قانون بازگشت قطعی (Turnaround)', desc: 'بستن/بررسی یخ‌شکن و آغاز فرود پیش از ازدحام و تغییر شرایط.', phase: 'descent' },
-            { id: 'down_st1', time: '۰۹:۳۵', elev: 1950, title: 'عبور از ایستگاه ۱ در مسیر برگشت', desc: 'استفاده مؤثر از باتوم برای حفاظت از زانو روی شیب لغزنده.', phase: 'descent' },
-            { id: 'finish', time: '۱۰:۱۵', elev: 1800, title: 'بازگشت به پارکینگ ولنجک', desc: 'پایان برنامه صبحگاهی در بازه امن و سبک.', phase: 'descent' }
+            { id: 'start', short: 'ولنجک', offsetMin: 0, elev: 1800, title: 'شروع از پارکینگ ولنجک', desc: 'بررسی یخ‌شکن، لایه تنفسی و بستن بند کفش پیش از حرکت.', phase: 'ascent' },
+            { id: 'bam', short: 'بام تهران', offsetMin: 20, elev: 1880, title: 'ورودی مسیر / بام تهران', desc: 'شروع آرام در دقایق نخست تا تنظیم دمای بدن.', phase: 'ascent' },
+            { id: 'st1', short: 'ایستگاه ۱', offsetMin: 45, elev: 1950, title: 'عبور از ایستگاه ۱ تله‌کابین', desc: 'چک کردن وضعیت برف و یخ سطح مسیر و نصب یخ‌شکن در صورت لزوم.', phase: 'ascent' },
+            { id: 'cheshmeh', short: 'چشمه', offsetMin: 75, elev: 2050, title: 'حوالی چشمه', desc: 'توقف کوتاه ۱ دقیقه‌ای برای تنظیم لایه‌ها و نوشیدن آب.', phase: 'ascent' },
+            { id: 'st2', short: 'ایستگاه ۲', offsetMin: 105, elev: 2200, title: 'رسیدن به ایستگاه ۲ توچال', desc: 'توقف ۲۵ تا ۳۰ دقیقه؛ لایه گرم اضافه، چای داغ و صبحانه سبک.', phase: 'rest' },
+            { id: 'turnaround', short: 'بازگشت قطعی', offsetMin: 135, elev: 2200, title: 'قانون بازگشت قطعی (Turnaround)', desc: 'بستن/بررسی یخ‌شکن و آغاز فرود پیش از ازدحام.', phase: 'descent' },
+            { id: 'down_st1', short: 'ایستگاه ۱', offsetMin: 170, elev: 1950, title: 'عبور از ایستگاه ۱ (برگشت)', desc: 'استفاده مؤثر از باتوم برای حفاظت از زانو روی شیب لغزنده.', phase: 'descent' },
+            { id: 'finish', short: 'پایان ولنجک', offsetMin: 210, elev: 1800, title: 'بازگشت به پارکینگ ولنجک', desc: 'پایان برنامه صبحگاهی در بازه امن و سبک.', phase: 'descent' }
           ]
         },
         fast: {
-          range: '۰۶:۴۵ تا ۰۹:۵۰ صبح',
+          labelFa: 'تند',
           points: [
-            { id: 'start', time: '۰۶:۴۵', elev: 1800, title: 'شروع از پارکینگ ولنجک', desc: 'حرکت سریع اما ایمن با یخ‌شکن آماده در جیب بیرونی کوله.', phase: 'ascent' },
-            { id: 'bam', time: '۰۷:۰۰', elev: 1880, title: 'ورودی مسیر / بام تهران', desc: 'تثبیت ریتم بدون تعریق بیش از حد در هوای زیر صفر.', phase: 'ascent' },
-            { id: 'st1', time: '۰۷:۲۰', elev: 1950, title: 'عبور از ایستگاه ۱ تله‌کابین', desc: 'بررسی سطح یخ‌زده؛ استفاده از یخ‌شکن روی پاکوب صیقلی.', phase: 'ascent' },
-            { id: 'cheshmeh', time: '۰۷:۴۵', elev: 2050, title: 'حوالی چشمه', desc: 'ادامه مستقیم با حفظ گام یکنواخت به سمت ایستگاه ۲.', phase: 'ascent' },
-            { id: 'st2', time: '۰۸:۱۰', elev: 2200, title: 'رسیدن به ایستگاه ۲ توچال', desc: 'لایه گرم اضافه، ۲۰ دقیقه استراحت و نوشیدنی داغ.', phase: 'rest' },
-            { id: 'turnaround', time: '۰۸:۳۵', elev: 2200, title: 'شروع فرود کنترل‌شده', desc: 'کاهش سرعت در نقاط یخ‌زده و سایه‌دار مسیر.', phase: 'descent' },
-            { id: 'down_st1', time: '۰۹:۱۰', elev: 1950, title: 'عبور از ایستگاه ۱ در مسیر برگشت', desc: 'کنترل تعادل با باتوم در بازگشت.', phase: 'descent' },
-            { id: 'finish', time: '۰۹:۵۰', elev: 1800, title: 'بازگشت به پارکینگ ولنجک', desc: 'اتمام برنامه و خروج از پارکینگ پیش از شلوغی جمعه.', phase: 'descent' }
+            { id: 'start', short: 'ولنجک', offsetMin: 0, elev: 1800, title: 'شروع از پارکینگ ولنجک', desc: 'حرکت سریع اما ایمن با یخ‌شکن آماده در جیب بیرونی کوله.', phase: 'ascent' },
+            { id: 'bam', short: 'بام تهران', offsetMin: 15, elev: 1880, title: 'ورودی مسیر / بام تهران', desc: 'تثبیت ریتم بدون تعریق بیش از حد در هوای زیر صفر.', phase: 'ascent' },
+            { id: 'st1', short: 'ایستگاه ۱', offsetMin: 35, elev: 1950, title: 'عبور از ایستگاه ۱ تله‌کابین', desc: 'بررسی سطح یخ‌زده؛ استفاده از یخ‌شکن روی پاکوب صیقلی.', phase: 'ascent' },
+            { id: 'cheshmeh', short: 'چشمه', offsetMin: 60, elev: 2050, title: 'حوالی چشمه', desc: 'ادامه مستقیم با حفظ گام یکنواخت به سمت ایستگاه ۲.', phase: 'ascent' },
+            { id: 'st2', short: 'ایستگاه ۲', offsetMin: 85, elev: 2200, title: 'رسیدن به ایستگاه ۲ توچال', desc: 'لایه گرم اضافه، ۲۰ دقیقه استراحت و نوشیدنی داغ.', phase: 'rest' },
+            { id: 'turnaround', short: 'شروع فرود', offsetMin: 110, elev: 2200, title: 'شروع فرود کنترل‌شده', desc: 'کاهش سرعت در نقاط یخ‌زده و سایه‌دار مسیر.', phase: 'descent' },
+            { id: 'down_st1', short: 'ایستگاه ۱', offsetMin: 145, elev: 1950, title: 'عبور از ایستگاه ۱ (برگشت)', desc: 'کنترل تعادل با باتوم در بازگشت.', phase: 'descent' },
+            { id: 'finish', short: 'پایان ولنجک', offsetMin: 185, elev: 1800, title: 'بازگشت به پارکینگ ولنجک', desc: 'اتمام برنامه پیش از شلوغی جمعه.', phase: 'descent' }
           ]
         }
       };
 
-      // App State
-      let currentTheme = loadStore(STORAGE_KEY_THEME, 'light');
-      let currentPace = loadStore(STORAGE_KEY_PACE, 'normal');
-      if (!PACE_PROFILES[currentPace]) currentPace = 'normal';
-      let checkedGear = loadStore(STORAGE_KEY_GEAR, {});
-      let customGear = loadStore(STORAGE_KEY_CUSTOM, []);
-      let timelineDone = loadStore(STORAGE_KEY_TIMELINE, {});
-      let activeFilter = 'all';
-      let routeChartInstance = null;
-
-      function getAllGear() {
-        return DEFAULT_GEAR.concat(customGear);
+      function parseStartMin(hhmm) {
+        if (typeof hhmm !== 'string' || !/^\d{2}:\d{2}$/.test(hhmm)) return 6 * 60 + 45;
+        var p = hhmm.split(':');
+        var h = Number(p[0]), m = Number(p[1]);
+        if (isNaN(h) || isNaN(m) || h < 0 || h > 23 || m < 0 || m > 59) return 6 * 60 + 45;
+        return h * 60 + m;
       }
 
-      // Theme management
+      function formatTimeFa(totalMin) {
+        var w = ((totalMin % 1440) + 1440) % 1440;
+        var h = Math.floor(w / 60), m = w % 60;
+        return toFa((h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m);
+      }
+
+      function getSchedule() {
+        var prof = PACE_PROFILES[currentPace];
+        var base = parseStartMin(currentStartTime);
+        var pts = prof.points.map(function (pt) {
+          return {
+            id: pt.id, short: pt.short, elev: pt.elev,
+            title: pt.title, desc: pt.desc, phase: pt.phase,
+            time: formatTimeFa(base + pt.offsetMin)
+          };
+        });
+        var startPt = pts[0];
+        var turnPt = pts[5];
+        var endPt = pts[pts.length - 1];
+        var endH = Math.floor((((base + prof.points[prof.points.length - 1].offsetMin) % 1440) + 1440) % 1440 / 60);
+        var period = endH < 12 ? 'صبح' : (endH < 15 ? 'ظهر' : (endH < 18 ? 'بعدازظهر' : 'عصر/شب'));
+        return {
+          labelFa: prof.labelFa,
+          startTime: startPt.time,
+          turnaroundTime: turnPt.time,
+          finishTime: endPt.time,
+          range: startPt.time + ' تا ' + endPt.time + ' ' + period,
+          points: pts
+        };
+      }
+
+      var currentTheme = loadStore(K_THEME, 'light');
+      var currentPace = loadStore(K_PACE, 'normal');
+      if (!PACE_PROFILES[currentPace]) currentPace = 'normal';
+      var currentStartTime = loadStore(K_START, '06:45');
+      if (typeof currentStartTime !== 'string' || !/^\d{2}:\d{2}$/.test(currentStartTime)) currentStartTime = '06:45';
+      var checkedGear = loadStore(K_GEAR, {});
+      var customGear = loadStore(K_CUSTOM, []);
+      var timelineDone = loadStore(K_TL, {});
+      var activeFilter = 'all';
+
+      function getAllGear() { return DEFAULT_GEAR.concat(customGear); }
+
       function applyTheme(theme) {
         currentTheme = theme === 'dark' ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', currentTheme);
-        saveStore(STORAGE_KEY_THEME, currentTheme);
-        const icon = document.getElementById('themeIcon');
-        const label = document.getElementById('themeLabel');
-        if (icon) icon.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
-        if (label) label.textContent = currentTheme === 'dark' ? 'حالت روز' : 'حالت شب';
-        renderChart();
+        saveStore(K_THEME, currentTheme);
+        document.getElementById('themeIcon').textContent = currentTheme === 'dark' ? '☀️' : '🌙';
+        document.getElementById('themeLabel').textContent = currentTheme === 'dark' ? 'حالت روز' : 'حالت شب';
+        renderSvgChart();
       }
 
-      // Priority badge style
-      function getPriorityClasses(priority) {
-        if (priority === 'الزامی') {
-          return 'bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-700/60';
-        }
-        if (priority === 'توصیه') {
-          return 'bg-amber-100 text-amber-900 border-amber-300 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-700/60';
-        }
-        if (priority === 'جانبی') {
-          return 'bg-sky-100 text-sky-900 border-sky-300 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-700/60';
-        }
-        return 'bg-emerald-100 text-emerald-900 border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-700/60';
+      function badgeClass(priority) {
+        if (priority === 'الزامی') return 'tag-req';
+        if (priority === 'توصیه') return 'tag-rec';
+        if (priority === 'جانبی') return 'tag-opt';
+        return 'tag-std';
       }
 
-      // Render Gear Checklist
       function renderGear() {
-        const listEl = document.getElementById('gearList');
-        const progressText = document.getElementById('gearProgressText');
-        const progressPct = document.getElementById('gearProgressPct');
-        const progressBar = document.getElementById('gearProgressBar');
-        if (!listEl) return;
+        var list = document.getElementById('gearList');
+        var all = getAllGear();
+        var done = all.filter(function (g) { return !!checkedGear[g.id]; }).length;
+        var pct = all.length ? Math.round((done / all.length) * 100) : 0;
+        document.getElementById('gearProgressText').textContent = toFa(done) + ' از ' + toFa(all.length) + ' مورد آماده است';
+        document.getElementById('gearProgressPct').textContent = toFa(pct) + '٪';
+        document.getElementById('gearProgressBar').style.width = pct + '%';
 
-        const all = getAllGear();
-        const doneCount = all.filter(function (g) { return !!checkedGear[g.id]; }).length;
-        const pct = all.length > 0 ? Math.round((doneCount / all.length) * 100) : 0;
-
-        if (progressText) {
-          progressText.textContent = toFaDigits(doneCount) + ' از ' + toFaDigits(all.length) + ' مورد آماده است';
-        }
-        if (progressPct) progressPct.textContent = toFaDigits(pct) + '٪';
-        if (progressBar) progressBar.style.width = pct + '%';
-
-        const filtered = all.filter(function (item) {
+        var filtered = all.filter(function (item) {
           if (activeFilter === 'all') return true;
           if (activeFilter === 'mandatory') return item.priority === 'الزامی';
           if (activeFilter === 'pending') return !checkedGear[item.id];
           return item.category === activeFilter;
         });
 
-        if (filtered.length === 0) {
-          listEl.innerHTML = '<li class="soft-box rounded-xl p-4 text-center text-xs sm:text-sm text-subtle-custom">موردی در این دسته‌بندی باقی نمانده است.</li>';
+        if (!filtered.length) {
+          list.innerHTML = '<li class="soft-box text-center" style="font-size:12px; color:var(--text-subtle);">موردی در این دسته‌بندی باقی نمانده است.</li>';
           return;
         }
 
-        listEl.innerHTML = filtered.map(function (item) {
-          const isChecked = !!checkedGear[item.id];
-          const isCustom = !!item.custom;
+        list.innerHTML = filtered.map(function (item) {
+          var ck = !!checkedGear[item.id];
           return (
-            '<li class="gear-row soft-box rounded-xl px-3.5 py-2.5 flex items-start gap-3 transition ' + (isChecked ? 'checked' : '') + '">' +
-              '<input type="checkbox" data-gear-id="' + escapeHtml(item.id) + '" ' + (isChecked ? 'checked' : '') + ' class="mt-1 h-4 w-4 rounded border-slate-400 text-teal-600 focus:ring-teal-500 cursor-pointer shrink-0" aria-label="' + escapeHtml(item.title) + '" />' +
-              '<div class="flex-1 min-w-0">' +
-                '<div class="flex flex-wrap items-center gap-2">' +
-                  '<span class="gear-title text-xs sm:text-sm font-bold leading-snug">' + escapeHtml(item.title) + '</span>' +
-                  '<span class="inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-bold ' + getPriorityClasses(item.priority) + '">' + escapeHtml(item.priority) + '</span>' +
+            '<li class="gear-row soft-box ' + (ck ? 'checked' : '') + '">' +
+              '<input type="checkbox" data-gear-id="' + esc(item.id) + '" ' + (ck ? 'checked' : '') + ' aria-label="' + esc(item.title) + '" />' +
+              '<div class="gear-content">' +
+                '<div class="gear-top">' +
+                  '<span class="gear-title">' + esc(item.title) + '</span>' +
+                  '<span class="gear-badge ' + badgeClass(item.priority) + '">' + esc(item.priority) + '</span>' +
                 '</div>' +
-                (item.note ? '<p class="text-[11px] sm:text-xs text-subtle-custom mt-0.5 leading-relaxed">' + escapeHtml(item.note) + '</p>' : '') +
+                (item.note ? '<p class="gear-note">' + esc(item.note) + '</p>' : '') +
               '</div>' +
-              (isCustom
-                ? '<button type="button" data-delete-custom="' + escapeHtml(item.id) + '" class="no-print text-xs text-subtle-custom hover:text-rose-600 px-1.5 py-1 rounded-lg transition cursor-pointer shrink-0" title="حذف مورد دلخواه">✕</button>'
-                : '') +
+              (item.custom ? '<button type="button" class="del-btn no-print" data-del-id="' + esc(item.id) + '" title="حذف">✕</button>' : '') +
             '</li>'
           );
         }).join('');
       }
 
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
-      // Render Timeline
       function renderTimeline() {
-        const container = document.getElementById('timelineContainer');
-        const headerRange = document.getElementById('headerTimeRange');
-        const profile = PACE_PROFILES[currentPace];
-        if (headerRange) headerRange.textContent = profile.range;
-        if (!container) return;
+        var sched = getSchedule();
+        document.getElementById('headerTimeRange').textContent = sched.range;
+        document.getElementById('safetyStartTime').textContent = sched.startTime;
+        document.getElementById('safetyTurnaroundTime').textContent = sched.turnaroundTime;
+        document.getElementById('safetyReturnTime').textContent = sched.finishTime;
+        document.getElementById('footerTimeSummary').textContent =
+          'جمع‌بندی: حرکت ' + sched.startTime + ' از ولنجک • ایستگاه ۲ (~۲٬۲۰۰ م) • بازگشت قطعی تا ' + sched.finishTime;
+        document.getElementById('printScheduleMeta').textContent =
+          'ریتم: ' + sched.labelFa + ' • ساعت شروع: ' + sched.startTime + ' • بازگشت: ' + sched.finishTime;
 
-        container.innerHTML = profile.points.map(function (pt, idx) {
-          const isDone = !!timelineDone[pt.id];
-          const badgeColor = pt.phase === 'ascent'
-            ? 'bg-teal-600 text-white'
-            : (pt.phase === 'rest' ? 'bg-amber-500 text-slate-950' : 'bg-orange-600 text-white');
-          const ringColor = pt.phase === 'ascent'
-            ? 'bg-teal-600 border-teal-200 dark:border-teal-800'
-            : (pt.phase === 'rest' ? 'bg-amber-500 border-amber-200 dark:border-amber-800' : 'bg-orange-600 border-orange-200 dark:border-orange-800');
+        var c = document.getElementById('timelineContainer');
+        c.innerHTML = sched.points.map(function (pt, idx) {
+          var isDone = !!timelineDone[pt.id];
+          var phaseCls = pt.phase === 'ascent' ? 'bg-ascent' : (pt.phase === 'rest' ? 'bg-rest' : 'bg-descent');
+          var dotCls = isDone ? 'bg-done' : phaseCls;
           return (
-            '<div class="relative flex items-start gap-3">' +
-              '<button type="button" data-tl-id="' + escapeHtml(pt.id) + '" class="mt-2 z-10 w-8 h-8 rounded-full border-4 flex items-center justify-center text-xs font-black text-white shadow-sm shrink-0 transition cursor-pointer ' + (isDone ? 'bg-emerald-600 border-emerald-200 dark:border-emerald-800' : ringColor) + '" title="علامت‌گذاری انجام مرحله">' +
-                (isDone ? '✓' : toFaDigits(idx + 1)) +
+            '<div class="tl-item ' + (isDone ? 'tl-done' : '') + '">' +
+              '<button type="button" class="tl-dot ' + dotCls + '" data-tl-id="' + esc(pt.id) + '" title="تغییر وضعیت انجام">' +
+                (isDone ? '✓' : toFa(idx + 1)) +
               '</button>' +
-              '<div class="soft-box flex-1 rounded-xl p-3.5 transition ' + (isDone ? 'opacity-70' : '') + '">' +
-                '<div class="flex flex-wrap items-center justify-between gap-2 mb-1">' +
-                  '<h3 class="text-xs sm:text-sm font-extrabold ' + (isDone ? 'line-through' : '') + '">' + escapeHtml(pt.title) + '</h3>' +
-                  '<span class="rounded-full px-2.5 py-0.5 text-[11px] font-bold tabular-nums ' + badgeColor + '">' + escapeHtml(pt.time) + '</span>' +
+              '<div class="tl-body soft-box">' +
+                '<div class="tl-head">' +
+                  '<h3 class="tl-title">' + esc(pt.title) + '</h3>' +
+                  '<span class="tl-time tabular ' + phaseCls + '">' + esc(pt.time) + '</span>' +
                 '</div>' +
-                '<p class="text-[11px] sm:text-xs text-muted-custom leading-relaxed">' + escapeHtml(pt.desc) + '</p>' +
-                '<div class="mt-1.5 text-[11px] text-subtle-custom font-semibold tabular-nums">ارتفاع: ' + toFaDigits(pt.elev.toLocaleString('en-US')) + ' متر</div>' +
+                '<p class="tl-desc">' + esc(pt.desc) + '</p>' +
+                '<div class="tl-elev tabular">ارتفاع: ' + toFa(pt.elev.toLocaleString('en-US')) + ' متر</div>' +
               '</div>' +
             '</div>'
           );
         }).join('');
       }
 
-      // Render Chart.js Elevation & Timing Chart
-      function renderChart() {
-        const canvas = document.getElementById('routeChart');
-        if (!canvas || typeof Chart === 'undefined') return;
+      // Crisp inline SVG elevation chart (works 100% offline & prints vector-sharp on A3)
+      function renderSvgChart() {
+        var svg = document.getElementById('elevSvg');
+        if (!svg) return;
+        var st = getComputedStyle(document.documentElement);
+        var gridC = st.getPropertyValue('--chart-grid').trim() || '#cbd5e1';
+        var tickC = st.getPropertyValue('--chart-tick').trim() || '#475569';
+        var lineC = st.getPropertyValue('--chart-line').trim() || '#0f3a57';
+        var fillTop = st.getPropertyValue('--chart-fill-top').trim() || 'rgba(13,148,136,0.28)';
+        var fillBot = st.getPropertyValue('--chart-fill-bottom').trim() || 'rgba(13,148,136,0.03)';
 
-        const styles = getComputedStyle(document.documentElement);
-        const gridColor = styles.getPropertyValue('--chart-grid').trim();
-        const tickColor = styles.getPropertyValue('--chart-tick').trim();
-        const lineColor = styles.getPropertyValue('--chart-line').trim();
-        const fillTop = styles.getPropertyValue('--chart-fill-top').trim();
-        const fillBottom = styles.getPropertyValue('--chart-fill-bottom').trim();
+        var sched = getSchedule();
+        var pts = sched.points;
+        var W = 960, H = 270;
+        var padL = 62, padR = 36, padT = 28, padB = 56;
+        var plotW = W - padL - padR;
+        var plotH = H - padT - padB;
+        var minY = 1720, maxY = 2290;
 
-        const profile = PACE_PROFILES[currentPace];
-        const labels = profile.points.map(function (pt) {
-          const shortTitle = pt.title
-            .replace('شروع از ', '')
-            .replace('عبور از ', '')
-            .replace('رسیدن به ', '')
-            .replace(' در مسیر برگشت', '')
-            .replace('پایان توقف و آغاز فرود', 'شروع فرود')
-            .replace('قانون بازگشت قطعی (Turnaround)', 'بازگشت قطعی')
-            .replace('بازگشت به ', 'پایان ');
-          return [shortTitle, '(' + pt.time + ')'];
-        });
-        const elevData = profile.points.map(function (pt) { return pt.elev; });
-        const freezingData = profile.points.map(function () { return 2200; });
-        const pointColors = profile.points.map(function (pt) {
-          if (pt.phase === 'ascent') return '#0d9488';
-          if (pt.phase === 'rest') return '#f59e0b';
-          return '#ea580c';
-        });
-
-        const ctx = canvas.getContext('2d');
-        const gradient = ctx.createLinearGradient(0, 0, 0, 300);
-        gradient.addColorStop(0, fillTop);
-        gradient.addColorStop(1, fillBottom);
-
-        if (routeChartInstance) {
-          routeChartInstance.destroy();
-          routeChartInstance = null;
+        function xAt(i) {
+          return padL + (plotW * (i / (pts.length - 1)));
+        }
+        function yAt(elev) {
+          return padT + plotH * (1 - (elev - minY) / (maxY - minY));
         }
 
-        Chart.defaults.font.family = "'Vazirmatn', Tahoma, sans-serif";
+        var parts = [];
+        parts.push('<defs><linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="' + fillTop + '" />' +
+          '<stop offset="100%" stop-color="' + fillBot + '" />' +
+          '</linearGradient></defs>');
 
-        routeChartInstance = new Chart(ctx, {
-          type: 'line',
-          data: {
-            labels: labels,
-            datasets: [
-              {
-                label: 'ارتفاع مسیر (متر)',
-                data: elevData,
-                borderColor: lineColor,
-                backgroundColor: gradient,
-                borderWidth: 3,
-                fill: true,
-                tension: 0.22,
-                pointRadius: 6,
-                pointHoverRadius: 9,
-                pointBackgroundColor: pointColors,
-                pointBorderColor: currentTheme === 'dark' ? '#0b1220' : '#ffffff',
-                pointBorderWidth: 2
-              },
-              {
-                label: 'خط انجماد جمعه صبح (۲٬۲۰۰ م)',
-                data: freezingData,
-                borderColor: '#0284c7',
-                borderWidth: 2,
-                borderDash: [7, 6],
-                fill: false,
-                pointRadius: 0,
-                pointHoverRadius: 0
-              }
-            ]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            interaction: {
-              mode: 'index',
-              intersect: false
-            },
-            plugins: {
-              legend: {
-                display: false
-              },
-              tooltip: {
-                rtl: true,
-                titleFont: { weight: 'bold', size: 12 },
-                bodyFont: { size: 12 },
-                callbacks: {
-                  title: function (items) {
-                    const lbl = items[0].label;
-                    return Array.isArray(lbl) ? lbl.join(' ') : String(lbl).replace(',', ' ');
-                  },
-                  label: function (ctxItem) {
-                    const val = ctxItem.parsed.y;
-                    return ctxItem.dataset.label + ': ' + toFaDigits(val.toLocaleString('en-US')) + ' متر';
-                  }
-                }
-              }
-            },
-            scales: {
-              y: {
-                min: 1700,
-                max: 2320,
-                grid: { color: gridColor },
-                ticks: {
-                  color: tickColor,
-                  stepSize: 100,
-                  callback: function (value) {
-                    return toFaDigits(value) + ' م';
-                  }
-                }
-              },
-              x: {
-                grid: { color: gridColor },
-                ticks: {
-                  color: tickColor,
-                  font: { size: 10, weight: 'bold' },
-                  maxRotation: 0
-                }
-              }
-            }
-          }
+        // Horizontal grid & Y labels
+        [1800, 1900, 2000, 2100, 2200].forEach(function (val) {
+          var y = yAt(val).toFixed(1);
+          parts.push('<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="' + gridC + '" stroke-width="1" />');
+          parts.push('<text x="' + (padL - 10) + '" y="' + (Number(y) + 4) + '" text-anchor="end" fill="' + tickC + '" font-size="11" font-weight="700">' + toFa(val) + ' م</text>');
+        });
+
+        // Freezing line at 2200m
+        var fy = yAt(2200).toFixed(1);
+        parts.push('<line x1="' + padL + '" y1="' + fy + '" x2="' + (W - padR) + '" y2="' + fy + '" stroke="#0284c7" stroke-width="2" stroke-dasharray="8 6" />');
+        parts.push('<text x="' + (W - padR - 4) + '" y="' + (Number(fy) - 8) + '" text-anchor="end" fill="#0284c7" font-size="11" font-weight="800">خط انجماد: ~۲٬۲۰۰ متر</text>');
+
+        // Path & area
+        var coords = pts.map(function (p, i) { return { x: xAt(i), y: yAt(p.elev), p: p }; });
+        var lineD = coords.map(function (c, i) { return (i === 0 ? 'M' : 'L') + c.x.toFixed(1) + ',' + c.y.toFixed(1); }).join(' ');
+        var areaD = lineD + ' L' + coords[coords.length - 1].x.toFixed(1) + ',' + (padT + plotH).toFixed(1) +
+          ' L' + coords[0].x.toFixed(1) + ',' + (padT + plotH).toFixed(1) + ' Z';
+        parts.push('<path d="' + areaD + '" fill="url(#areaGrad)" />');
+        parts.push('<path d="' + lineD + '" fill="none" stroke="' + lineC + '" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" />');
+
+        // Points & X-axis labels
+        coords.forEach(function (c, i) {
+          var color = c.p.phase === 'ascent' ? '#0d9488' : (c.p.phase === 'rest' ? '#f59e0b' : '#ea580c');
+          parts.push('<circle cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="7" fill="' + color + '" stroke="' + (currentTheme === 'dark' ? '#111c30' : '#ffffff') + '" stroke-width="2.5" data-pt-idx="' + i + '" style="cursor:pointer;" />');
+          parts.push('<text x="' + c.x.toFixed(1) + '" y="' + (H - 30) + '" text-anchor="middle" fill="' + tickC + '" font-size="11" font-weight="800">' + esc(c.p.short) + '</text>');
+          parts.push('<text x="' + c.x.toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" fill="' + color + '" font-size="11" font-weight="800">' + esc(c.p.time) + '</text>');
+        });
+
+        svg.innerHTML = parts.join('');
+
+        // Interactive hover tooltip
+        var tip = document.getElementById('chartTooltip');
+        var wrap = document.getElementById('chartWrap');
+        svg.querySelectorAll('circle[data-pt-idx]').forEach(function (circle) {
+          circle.addEventListener('mouseenter', function (ev) {
+            var idx = Number(circle.getAttribute('data-pt-idx'));
+            var pt = pts[idx];
+            tip.textContent = pt.title + ' — ' + pt.time + ' (' + toFa(pt.elev.toLocaleString('en-US')) + ' م)';
+            tip.style.display = 'block';
+            var rect = wrap.getBoundingClientRect();
+            tip.style.left = Math.min(rect.width - 180, Math.max(8, ev.clientX - rect.left - 80)) + 'px';
+            tip.style.top = Math.max(4, ev.clientY - rect.top - 42) + 'px';
+          });
+          circle.addEventListener('mouseleave', function () {
+            tip.style.display = 'none';
+          });
         });
       }
 
-      // Copy Summary to Clipboard
       function copySummary() {
-        const profile = PACE_PROFILES[currentPace];
-        const all = getAllGear();
-        const done = all.filter(function (g) { return !!checkedGear[g.id]; }).length;
-        const summary = [
+        var sched = getSchedule();
+        var all = getAllGear();
+        var done = all.filter(function (g) { return !!checkedGear[g.id]; }).length;
+        var text = [
           'برنامه کوهپیمایی: ولنجک تا ایستگاه ۲ توچال',
           'تاریخ: جمعه ۱۱ دی ۱۴۰۵ (۱ ژانویه ۲۰۲۷)',
           'ارتفاع: ۱٬۸۰۰ متر ← ۲٬۲۰۰ متر (~۴۰۰ متر صعود)',
-          'بازه زمانی (' + (currentPace === 'slow' ? 'ریتم آرام' : currentPace === 'fast' ? 'ریتم تند' : 'ریتم معمولی') + '): ' + profile.range,
+          'بازه زمانی (ریتم ' + sched.labelFa + '): ' + sched.range + ' | ساعت شروع: ' + sched.startTime + ' | بازگشت قطعی از ایستگاه ۲: ' + sched.turnaroundTime,
           'هواشناسی: خط انجماد ~۲٬۲۰۰ متر (havakouh.com) | احتیاط سرمای زیر صفر (قرائت‌های اخیر ایستگاه ۲: ۱۱− تا ۱۳−) | برف سبک تازه و خطر یخ‌زدگی مسیر',
           'الزامات: یخ‌شکن (الزامی)، لایه گرم اضافه، دستکش زمستانی، فلاسک چای داغ، باتوم، قانون بازگشت زودهنگام',
-          'آمادگی تجهیزات: ' + toFaDigits(done) + ' از ' + toFaDigits(all.length) + ' مورد آماده است.'
+          'آمادگی تجهیزات: ' + toFa(done) + ' از ' + toFa(all.length) + ' مورد آماده است.'
         ].join('\n');
 
+        function fallback() {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); showToast('خلاصه برنامه کپی شد', '📋'); }
+          catch (err) { showToast('امکان کپی خودکار نبود', '⚠️'); }
+          document.body.removeChild(ta);
+        }
+
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(summary).then(function () {
-            showToast('خلاصه برنامه در حافظه کپی شد', '📋');
-          }).catch(function () {
-            fallbackCopy(summary);
-          });
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('خلاصه برنامه کپی شد', '📋');
+          }).catch(fallback);
         } else {
-          fallbackCopy(summary);
+          fallback();
         }
       }
 
-      function fallbackCopy(text) {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand('copy');
-          showToast('خلاصه برنامه در حافظه کپی شد', '📋');
-        } catch (err) {
-          showToast('امکان کپی خودکار نبود', '⚠️');
-        }
-        document.body.removeChild(ta);
-      }
-
-      // Bind Events
+      // Events
       document.getElementById('themeToggleBtn').addEventListener('click', function () {
         applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
       });
-
       document.getElementById('printBtn').addEventListener('click', function () {
         window.print();
       });
-
       document.getElementById('copySummaryBtn').addEventListener('click', copySummary);
 
-      // Pace buttons
       document.querySelectorAll('.pace-btn').forEach(function (btn) {
-        if (btn.dataset.pace === currentPace) btn.classList.add('active');
-        else btn.classList.remove('active');
-
+        btn.classList.toggle('active', btn.dataset.pace === currentPace);
         btn.addEventListener('click', function () {
           currentPace = btn.dataset.pace;
-          saveStore(STORAGE_KEY_PACE, currentPace);
+          saveStore(K_PACE, currentPace);
           document.querySelectorAll('.pace-btn').forEach(function (b) {
             b.classList.toggle('active', b.dataset.pace === currentPace);
           });
           renderTimeline();
-          renderChart();
-          showToast('زمان‌بندی با ریتم انتخابی به‌روز شد', '⏱️');
+          renderSvgChart();
+          showToast('زمان‌بندی با ریتم جدید به‌روز شد', '⏱️');
         });
       });
 
-      // Timeline click delegation
+      var startInput = document.getElementById('startTimeInput');
+      startInput.value = currentStartTime;
+      function handleStartChange() {
+        if (!/^\d{2}:\d{2}$/.test(startInput.value)) return;
+        currentStartTime = startInput.value;
+        saveStore(K_START, currentStartTime);
+        renderTimeline();
+        renderSvgChart();
+      }
+      startInput.addEventListener('input', handleStartChange);
+      startInput.addEventListener('change', handleStartChange);
+
       document.getElementById('timelineContainer').addEventListener('click', function (e) {
-        const btn = e.target.closest('button[data-tl-id]');
+        var btn = e.target.closest('button[data-tl-id]');
         if (!btn) return;
-        const id = btn.dataset.tlId;
+        var id = btn.dataset.tlId;
         timelineDone[id] = !timelineDone[id];
-        saveStore(STORAGE_KEY_TIMELINE, timelineDone);
+        saveStore(K_TL, timelineDone);
         renderTimeline();
       });
 
-      // Gear filter buttons
       document.getElementById('filterBar').addEventListener('click', function (e) {
-        const pill = e.target.closest('button[data-filter]');
+        var pill = e.target.closest('button[data-filter]');
         if (!pill) return;
         activeFilter = pill.dataset.filter;
         document.querySelectorAll('.filter-pill').forEach(function (p) {
@@ -1006,70 +1251,62 @@
         renderGear();
       });
 
-      // Gear checkbox & delete delegation
       document.getElementById('gearList').addEventListener('change', function (e) {
-        const cb = e.target.closest('input[data-gear-id]');
+        var cb = e.target.closest('input[data-gear-id]');
         if (!cb) return;
         checkedGear[cb.dataset.gearId] = cb.checked;
-        saveStore(STORAGE_KEY_GEAR, checkedGear);
+        saveStore(K_GEAR, checkedGear);
         renderGear();
       });
 
       document.getElementById('gearList').addEventListener('click', function (e) {
-        const del = e.target.closest('button[data-delete-custom]');
+        var del = e.target.closest('button[data-del-id]');
         if (!del) return;
-        const id = del.dataset.deleteCustom;
+        var id = del.dataset.delId;
         customGear = customGear.filter(function (g) { return g.id !== id; });
         delete checkedGear[id];
-        saveStore(STORAGE_KEY_CUSTOM, customGear);
-        saveStore(STORAGE_KEY_GEAR, checkedGear);
+        saveStore(K_CUSTOM, customGear);
+        saveStore(K_GEAR, checkedGear);
         renderGear();
         showToast('مورد دلخواه حذف شد', '🗑️');
       });
 
-      // Add custom gear
       document.getElementById('addGearForm').addEventListener('submit', function (e) {
         e.preventDefault();
-        const input = document.getElementById('customGearInput');
-        const catSel = document.getElementById('customGearCat');
-        const title = input.value.trim();
-        if (!title) {
-          showToast('نام وسیله را وارد کنید', '⚠️');
-          input.focus();
-          return;
-        }
-        const newItem = {
+        var inp = document.getElementById('customGearInput');
+        var cat = document.getElementById('customGearCat');
+        var title = inp.value.trim();
+        if (!title) { showToast('نام وسیله را وارد کنید', '⚠️'); inp.focus(); return; }
+        customGear.push({
           id: 'custom_' + Date.now(),
           title: title,
-          category: catSel.value,
+          category: cat.value,
           priority: 'شخصی',
           note: 'افزوده‌شده توسط شما',
           custom: true
-        };
-        customGear.push(newItem);
-        saveStore(STORAGE_KEY_CUSTOM, customGear);
-        input.value = '';
+        });
+        saveStore(K_CUSTOM, customGear);
+        inp.value = '';
         renderGear();
         showToast('به چک‌لیست اضافه شد', '✓');
       });
 
-      // Reset checklist with inline confirm
-      const resetConfirmBar = document.getElementById('resetConfirmBar');
+      var resetBar = document.getElementById('resetConfirmBar');
       document.getElementById('resetChecklistBtn').addEventListener('click', function () {
-        resetConfirmBar.classList.toggle('hidden');
+        resetBar.classList.toggle('open');
       });
       document.getElementById('confirmResetNo').addEventListener('click', function () {
-        resetConfirmBar.classList.add('hidden');
+        resetBar.classList.remove('open');
       });
       document.getElementById('confirmResetYes').addEventListener('click', function () {
         checkedGear = {};
-        saveStore(STORAGE_KEY_GEAR, checkedGear);
-        resetConfirmBar.classList.add('hidden');
+        saveStore(K_GEAR, checkedGear);
+        resetBar.classList.remove('open');
         renderGear();
         showToast('همه تیک‌های چک‌لیست پاک شد', '↺');
       });
 
-      // Initial Render
+      // Init
       applyTheme(currentTheme);
       renderTimeline();
       renderGear();
